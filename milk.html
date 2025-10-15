@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>CSS Template</title>
+
+<style>
+ *{
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+display: flex;
+align-items: center;
+background-color: #333;
+padding: 10px;
+color: white;
+}
+nav h1 {
+color: #4CAF50;
+margin: 0;
+font-size: 24px;
+font-weight: bold;
+}
+nav a {
+color: white;
+text-decoration: none;
+padding: 14px 16px;
+transition: background-color 0.3s;
+margin-left: 20px;
+}
+nav a:hover {
+background-color: #111;
+}
+
+.sidenav {
+  height: 100%;
+  width:20%;
+  z-index: 1;
+  top: 70px;
+  left: 0;
+  background-color: white;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-top: 20px;
+  padding-bottom: 200px;
+}
+
+.sidenav a {
+  color: black;
+  padding: 16px;
+  text-decoration: none;
+  display: block;
+  display: flex;
+  align-items: center;
+}
+
+.sidenav a img {
+ margin-right: 10px;
+}
+
+.sidenav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.content {
+  padding-left: 20px;
+  padding-bottom:96px;
+}
+
+.square {
+  height: 100px;
+  width: 100px;
+  background-color: #333;
+  font-size: 20px;
+  text-align: center;
+  color: #4CAF50;
+  text-align: left;
+   text-decoration: none;
+   
+}
+
+.contain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ padding: 5px;
+  background-color: rgb(255, 255, 255);
+  margin-left:220px;
+  text-decoration: none;
+font-size: 20px;
+}
+.contain:hover {
+background-color: rgb(255, 255, 255);
+ }
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+li {
+  margin: 0 10px;
+}
+
+li a {
+  display: block;
+  color: #000000;
+  text-align: center;
+  padding: 14px 16px;
+}
+
+li a:hover {
+  background-color: rgb(142, 242, 79);
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width:120%;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  position: fixed;
+  padding: 1px;
+  text-align: center;
+  background-color: #fff;
+  position: relative;
+  max-height: 300px;
+  overflow-y: auto;
+  width:100%;
+}
+
+.product-card img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  font-size: 1em;
+  margin: 10px 0;
+}
+
+.product-card p {
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.product-card button {
+background-color: #4CAF50; /* Green */
+color: white;
+padding: 10px 20px;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+font-size: 14px;
+display: block;
+margin: 10px auto;
+transition: background-color 0.3s ease;
+}
+
+
+
+.info {
+float: left;
+margin-right: 20px;
+ }
+.info h2 {
+
+ margin: 0;
+ font-size: 28px;
+ font-weight: bold;
+ }
+ .info p {
+ margin: 0;
+ font-size: 20px;
+ }
+.dropbtn {
+  background-color: white;
+  color: black;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: white;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover .dropbtn {
+  background-color: white;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width:100%;
+max-width: 800px;
+
+}
+
+.search-bar input[type="text"] {
+    padding: 8px;
+    border:1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+flex-grow: 1;
+}
+
+.search-bar button {
+    float:right;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-left: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.search-bar button:hover {
+    background-color: #45a049;
+}
+.header {
+display: flex;
+ justify-content:
+ space-between;
+ align-items: center;
+ padding: 20px; }
+ 
+ .add-btn {
+background-color: #4CAF50; /* Green */
+color: white;
+padding: 10px 20px;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+font-size: 14px;
+display: block;
+margin: 10px auto;
+transition: background-color 0.3s ease;
+}
+.add-btn:hover {
+background-color: #45a049;
+}
+.add-to-cart-nav-btn{
+padding: 14px 14px;
+background-color: #4CAF50;
+color: white;
+text-decoration: none;
+border-radius: 4px;
+margin-left: 10px;
+transition: background-color 0.3s;
+}
+.button {
+  display: inline-block;
+  padding: 15px 25px;
+  font-size: 24px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  color:black;
+  background-color:white;
+  border: none;
+  border-radius: 15px;
+}
+
+.button:active {
+  background-color: white;
+  box-shadow: 0 5px #666;
+  transform: translateY(4px);
+}
+.section { margin: 20px;
+ padding: 20px;
+background-color: #f8f8f8;
+ border-radius: 8px;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+.section h2 { font-size: 24px; margin-bottom: 10px; } .section p { line-height: 1.6; margin-bottom: 20px; }
+
+.tainer{
+display: flex;
+
+}
+.section{
+width:100%;
+}
+.footer {
+      background-color: #f9f9f9;
+      padding: 20px 40px;
+    }
+
+    .footer .links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .footer-column {
+      margin-bottom: 20px;
+    }
+.footer-row {
+      margin-bottom: 20px;
+    }
+
+   .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-column ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-column ul li {
+      margin-bottom: 5px;
+    }
+    .footer-column ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+    .footer-column ul li a:hover {
+      text-decoration: underline;
+    }
+    .footer .social-icons {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    .footer .social-icons a img {
+      width: 30px;
+      height: 30px;
+    }
+    .footer .copyright {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #777;
+    }
+div.mycontainer {
+  width:100%;
+  overflow:auto;
+}
+div.mycontainer div {
+  width:50%;  
+  float:left;
+}
+.add-btn, .plus-btn, .minus-btn {
+  background: linear-gradient(90deg, #43ea69 0%, #28a745 100%);
+  color: white;
+  border: none;
+  padding: 12px 0;
+  width: 98%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 8px;
+  user-select: none;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 9px rgba(44, 62, 80, 0.1);
+}
+
+.plus-btn, .minus-btn {
+  width: 46px;
+  font-size: 22px;
+  margin: 0 8px;
+  padding: 6px 0;
+  min-width: 46px;
+  border-radius: 50px;
+}
+
+.add-btn:hover, .plus-btn:hover, .minus-btn:hover {
+  background: linear-gradient(90deg, #28a745 0%, #43ea69 100%);
+  box-shadow: 0 4px 13px rgba(44, 62, 80, 0.18);
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.count {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 32px;
+  text-align: center;
+  color: #222;
+  margin: 0 6px;
+}   
+</style>
+</head>
+<body>
+<nav>
+<h1><img src="C:\Users\Anand mehta\Downloads\MINUTE MART LOGO.jpg.jpg" height="70" width="70"></h1><br>
+<a href="page1.html">HOME</a>
+<a href="cereal.html">PRODUCT</a>
+<a href="page5.html">CONTACT US </a>
+<form class="search-bar" action="/search" method="GET">
+<input type="text" name="q" placeholder="Search...">
+<button type="submit">Search</button>
+</form>
+<a class="login" href="page2.html" class="login button">LOGIN</a>
+<a <button class="add-to-cart-nav-btn"href="page4.html">GO TO CART</button> </a>
+</nav>
+
+ 
+<nav class="contain"><marquee>
+<ul>
+  <li><a href="fruits.html">Vegetables &Fruits</a></li>
+<li><a href="milk.html">Dairy</a></li>
+<li><a>Munches</a></li>
+<li><a>Cold drinks & Juices</a></li>
+<li><a>Instant & Frozen Food</a></li>
+<li><a>Tea,Coffee & Health Drinks</a></li>
+<li><a>Bakery & Biscuits</a></li>
+<li><a>More</a></li>
+
+</ul>
+</marquee>
+</nav>
+
+<div class="tainer">
+<div class="sidenav">
+  <a href="page3.html"><img src="https://5.imimg.com/data5/BF/CJ/MY-11123849/200-gram-plain-tofu-28soya-paneer-29-500x500.jpg" height="60" width="60"><b>Paneer & Tofu</a>
+
+    <a href="cereal.html"><img src="https://images.kglobalservices.com/www.kelloggs.in/en_in/product/product_6788880/prod_img-940092_in_08901499009715_2202030323_p_1.png" height="60" width="60">Muesli & Granola</a>
+    
+    <a href="oats.html"><img src="https://m.media-amazon.com/images/I/71ER8evNUML.jpg" height="60" width="60">Oats</a>
+    
+    <a href="yogurt.html"><img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=360/app/images/products/sliding_image/329549a.jpg?ts=1690805806" height="60" width="60">Curd & Yogurt</a>
+    
+     <a href="milk.html"><img src="https://w7.pngwing.com/pngs/998/299/png-transparent-milk-bag-buttermilk-amul-toned-milk-milk-cream-textile-material-thumbnail.png" height="60" width="60">Milk</a>
+    
+     <a href="bread.html"><img src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA3L3JtNjcxLWVsZW1lbnQtMDQ1LnBuZw.png" height="60" width="60">Bread & Pav</a>
+    
+     <a href="fruits.html"><img src="https://media.licdn.com/dms/image/v2/C4D12AQG-9JxiM3MyRg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1547522370684?e=2147483647&v=beta&t=2FPsxYzdNyKMxZqY9EZBdBCqlh9Bfp3vm8jq3XxNSuw" height="60" width="60">Vegetables and Fruits</a>
+     
+</div>
+
+<div class="content">
+ <div class="product-grid">
+               
+   <div class="product-card">
+  <img src="https://www.jiomart.com/images/product/original/590000597/amul-taaza-toned-milk-1-l-pouch-product-images-o590000597-p590049233-0-202508281304.jpg">
+  <p class="name">Amul Toned Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹50</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://cdn.grofers.com/da/cms-assets/cms/product/5a870059-5a24-4265-95a0-c6f972310b12.jpg">
+  <p class="name">Mother Dairy Full Cream Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹60</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://cdn.grofers.com/da/cms-assets/cms/product/c1fb14c1-2f67-4fa1-bee8-04f68c8cd8e9.jpg">
+  <p class="name">Britannia Slim & Trim Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹55</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://5.imimg.com/data5/GV/LU/MY-10667857/nandini-pasteurized-full-cream-milk.jpg">
+  <p class="name">Nandini Full Cream Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹50</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/40090893_8-amul-amul-gold.jpg">
+  <p class="name">Amul Gold Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹65</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://cdn.grofers.com/da/cms-assets/cms/product/98cf7fcd-3300-480e-9d1c-454979387a0b.jpg">
+  <p class="name">Saras Cow Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹70</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://5.imimg.com/data5/SELLER/Default/2023/12/366069353/BY/QD/IF/115205531/8c797fd2-6e1a-4adc-bc55-0610396b5c37.jpg">
+  <p class="name">Hatsun Slim Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹60</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/40313752_1-milky-mist-toned-milk-uht-sterilized.jpg">
+  <p class="name">Milky Mist Fresh Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹55</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/70000730_3-mother-dairy-milk-live-lite.jpg">
+  <p class="name">Mother Dairy Slim Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹58</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/40090894_7-amul-taaza.jpg">
+  <p class="name">Amul Taaza Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹52</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.paragmilkfoods.com/images/poc/pride-of-cow.png">
+  <p class="name">Parag Cow Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹60</p>
+  <button class="add-btn">Add</button>
+</div>
+
+<div class="product-card">
+  <img src="https://5.imimg.com/data5/SELLER/Default/2023/6/317163084/CI/SU/CK/110694738/dabur-real-milkshake.jpg">
+  <p class="name">Dabur Real Milk</p>
+  <p class="details">1 L</p>
+  <p class="price">₹65</p>
+  <button class="add-btn">Add</button>
+</div>
+    
+    
+                
+</div>
+</div>
+</div>
+<div class="section">
+    <p>
+      <u>Milk</u><br>
+      Milk is one of the most widely consumed natural beverages and an essential part of a balanced diet. It is rich in calcium, protein, and vitamins, making it a vital source of nutrition for people of all ages. Milk plays a key role in building strong bones and teeth, maintaining muscle health, and supporting the immune system.<br><br>
+      
+      <u>Nutritional Value of Cow’s Milk (per 100ml)</u><br>
+      Calories: 67 kcal<br>
+      Protein: 3.4g<br>
+      Fat: 3.6g<br>
+      Carbohydrates: 4.8g<br>
+      Calcium: 120 mg (12% DV)<br>
+      Iron: 0.03 mg (0% DV)<br>
+      Vitamin A: 150 IU (3% DV)<br>
+      Vitamin D: 1 µg (5% DV)<br>
+      Vitamin B12: 0.4 µg (17% DV)<br><br>
+      
+      <u>Nutritional Value of Plant-Based Milk (Almond Milk, per 100ml)</u><br>
+      Calories: 30 kcal<br>
+      Protein: 0.6g<br>
+      Fat: 2.4g<br>
+      Carbohydrates: 0.3g<br>
+      Calcium: 120 mg (12% DV)<br>
+      Iron: 0.2 mg (1% DV)<br>
+      Vitamin A: 180 IU (4% DV)<br>
+      Vitamin D: 1.2 µg (6% DV)<br>
+      Vitamin B12: 0.3 µg (15% DV)<br><br>
+      
+      <u>Frequently Asked Questions</u><br><br>
+      
+      1. <b>Is milk good for bone health?</b><br>
+      Yes, milk is an excellent source of calcium and vitamin D, both of which are essential for maintaining strong bones and teeth. Regular milk consumption can help prevent bone disorders like osteoporosis.<br><br>
+      
+      2. <b>Can people with lactose intolerance drink milk?</b><br>
+      People with lactose intolerance have difficulty digesting lactose, the natural sugar found in milk. They can try lactose-free milk, plant-based alternatives like almond or soy milk, or consume milk in small amounts.<br><br>
+      
+      3. <b>What is the difference between full cream, toned, and skimmed milk?</b><br>
+      Full cream milk contains the highest fat content (around 6%), making it rich and creamy. Toned milk has moderate fat (about 3%), while skimmed milk has very low fat (less than 1%) and is preferred for low-calorie diets.<br><br>
+      
+      4. <b>Is plant-based milk as nutritious as cow’s milk?</b><br>
+      Plant-based milks like almond, soy, and oat milk are good alternatives for vegans and lactose-intolerant people. However, they often have less protein than cow’s milk unless fortified with vitamins and minerals.<br><br>
+      
+      5. <b>Can milk help in muscle recovery?</b><br>
+      Yes, milk is an excellent post-workout drink. The combination of protein and carbohydrates in milk helps repair muscles, replenish energy, and enhance recovery after exercise.<br><br>
+      
+      6. <b>How should milk be stored for freshness?</b><br>
+      Milk should always be refrigerated below 4°C and kept in sealed containers. Avoid leaving it at room temperature for long periods, as it can spoil quickly. Boiled or pasteurized milk lasts longer when properly stored.<br><br>
+      
+  </p>
+  </div>
+ <footer class="footer">
+    <div class="links">
+      <div class="footer-column">
+   
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+     
+      <div class="footer-column">
+
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Vegetables & Fruits</a></li>
+          <li><a href="#">Dairy & Breakfast</a></li>
+          <li><a href="#">Munchies</a></li>
+          <li><a href="#">Cold Drinks & Juices</a></li>
+          <li><a href="#">Tea, Coffee & Health Drinks</a></li>
+          <li><a href="#">Instant & Frozen Food</a></li>
+<li><a href="#">Pharma & Wellness</a></li>
+ <li><a href="#">Ice Creams & Frozen Desserts</a></li>
+ <li><a href="#">Beauty & Cosmetics</a></li>
+ <li><a href="#">Toys & Games</a></li>
+ <li><a href="#">Sauces & Spreads</a></li>
+<li><a href="#">Electronics & Electricals</a></li>
+        </ul>
+ 
+
+      <div class="footer-column">
+   <h4>Follow Us</h4>
+   
+          <a href="#"><img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook" height="70" width="70"></a>
+
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_of_Twitter.svg/2491px-Logo_of_Twitter.svg.png" alt="Twitter" height="50" width="50"></a>
+
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/2048px-Instagram_logo_2016.svg.png" alt="Instagram" height="50" width="50"></a>
+          <a href="#"><img src="https://static.vecteezy.com/system/resources/previews/018/910/715/non_2x/linkedin-logo-linkedin-symbol-linkedin-icon-free-free-vector.jpg" alt="LinkedIn" height="50" width="50"></a>
+       
+      </div>
+   </div>
+    <div class="copyright">
+      &copy; Minute mart Commerce Private Limited,2024
+    </div>
+    <script>
+      document.querySelectorAll('.add-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        alert('Item added to cart!');
+      });
+    });
+    //search filter 
+
+  // 🔍 Live Search Functionality
+  const searchInput = document.querySelector('.search-bar input[type="text"]');
+  const productCards = document.querySelectorAll('.product-card');
+
+  searchInput.addEventListener('keyup', function() {
+    const query = this.value.toLowerCase().trim();
+
+    productCards.forEach(card => {
+      const productName = card.querySelector('.name').textContent.toLowerCase();
+
+      // Show the card if it matches the search
+      if (productName.includes(query)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+
+  document.querySelectorAll('.product-card').forEach(card => {
+  const addBtn = card.querySelector('.add-btn');
+  
+  addBtn.addEventListener('click', function() {
+    addBtn.style.display = 'none';
+
+    const counterDiv = document.createElement('div');
+    counterDiv.className = 'counter';
+
+    const minusBtn = document.createElement('button');
+    minusBtn.className = 'minus-btn';
+    minusBtn.textContent = '-';
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'count';
+    countSpan.textContent = '1';
+
+    const plusBtn = document.createElement('button');
+    plusBtn.className = 'plus-btn';
+    plusBtn.textContent = '+';
+
+    counterDiv.appendChild(minusBtn);
+    counterDiv.appendChild(countSpan);
+    counterDiv.appendChild(plusBtn);
+
+    card.appendChild(counterDiv);
+
+    // Add product to cart when ADD is clicked
+    const product = {
+      name: card.querySelector('.name').innerText,
+      details: card.querySelector('.details').innerText,
+      price: card.querySelector('.price').innerText,
+      quantity: 1
+    };
+    addToCart(product);
+
+    // Handle plus button
+    plusBtn.addEventListener('click', () => {
+      let count = Number(countSpan.textContent) + 1;
+      countSpan.textContent = count;
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let existingProduct = cart.find(p => p.name === product.name);
+      if (existingProduct) {
+        existingProduct.quantity = count;
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+    });
+
+    // Handle minus button
+    minusBtn.addEventListener('click', () => {
+      let count = Number(countSpan.textContent);
+      if (count > 1) {
+        countSpan.textContent = count - 1;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let existingProduct = cart.find(p => p.name === product.name);
+        if (existingProduct) {
+          existingProduct.quantity = count - 1;
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+      } else {
+        // Remove counter and show ADD button again
+        counterDiv.remove();
+        addBtn.style.display = 'inline-block';
+        // Optionally remove product from cart
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let index = cart.findIndex(p => p.name === product.name);
+        if (index !== -1) {
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+      }
+    });
+
+  });
+});
+
+// Add to Cart function
+function addToCart(product) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let existingProduct = cart.find(p => p.name === product.name);
+  if (existingProduct) {
+    existingProduct.quantity += 1;
+  } else {
+    product.quantity = 1;
+    cart.push(product);
+  }
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Handle "ADD" button click
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const card = this.closest('.product-card');
+    const name = card.querySelector('.name').textContent;
+    const details = card.querySelector('.details').textContent;
+    const price = card.querySelector('.price').textContent;
+    const image = card.querySelector('img').src;
+    // Add to cart array
+    cart.push({ name, details, price, image });
+    // Save cart to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(name + " added to cart!");
+  });
+});
+
+    </script>
+
+</body>
+</html>

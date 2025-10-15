@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+display: flex;
+align-items: center;
+background-color: #333;
+padding: 10px;
+color: white;
+}
+nav h1 {
+color: #4CAF50;
+margin: 0;
+font-size: 24px;
+font-weight: bold;
+}
+nav a {
+color: white;
+text-decoration: none;
+padding: 14px 16px;
+transition: background-color 0.3s;
+margin-left: 20px;
+}
+nav a:hover {
+background-color: #111;
+}
+.search-bar {
+    display: flex;
+    align-items: center;
+    width:100%;
+max-width: 800px;
+
+}
+
+.search-bar input[type="text"] {
+    padding: 8px;
+    border:1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+flex-grow: 1;
+}
+
+.search-bar button {
+    float:right;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-left: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.search-bar button:hover {
+    background-color: #45a049;
+}
+.login {
+padding: 14px 14px;
+background-color: #4CAF50;
+color: white;
+text-decoration: none;
+border-radius: 4px;
+margin-left: 10px;
+transition: background-color 0.3s;
+}
+.login:hover {
+background-color: #45a049;
+}
+.add-to-cart-nav-btn{
+padding: 14px 14px;
+background-color: #4CAF50;
+color: white;
+text-decoration: none;
+border-radius: 4px;
+margin-left: 10px;
+transition: background-color 0.3s;
+}
+.main-flex {
+  display: flex;
+  justify-content: space-between; /* pushes left and right sections apart */
+  align-items: flex-start;
+  gap: 20px;
+  padding: 40px;
+  flex-wrap: nowrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* LEFT: Chart */
+.main-left {
+  flex: 0 0 65%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 40px 20px; /* more padding for bigger chart */
+  text-align: center;
+}
+
+
+.main-right {
+  flex: 0 0 30%; /* Cart section takes 65% width */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 20px;
+  align-self: flex-start;
+}
+
+
+/* Responsive for mobile */
+@media (max-width: 900px) {
+  .main-flex {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .main-left,
+  .main-right {
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+
+    .cart-header {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin-bottom: 18px;
+      color: #299c46;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .savings {
+      color: #28a745;
+      font-size: 1em;
+      margin-bottom: 12px;
+    }
+    .item-list {
+      margin-bottom: 20px;
+    }
+    .item-container {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+    .item-image {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 15px;
+    }
+    .item-details {
+      flex-grow: 1;
+    }
+    .item-name {
+      font-weight: bold;
+      font-size: 1.08em;
+      color: #2b2b2b;
+      margin-bottom: 2px;
+    }
+    .item-desc {
+      font-size: 0.97em;
+      color: #777;
+    }
+    .item-price {
+      font-size: 1em;
+      color: #222;
+      margin-top: 3px;
+    }
+    .cart-total {
+      text-align: right;
+      font-weight: bold;
+      font-size: 1.2em;
+      color: #299c46;
+      margin-top: 18px;
+      margin-bottom: 18px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+    .coupon-section {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .coupon-section input {
+      flex: 1;
+      padding: 7px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1em;
+      outline: none;
+    }
+    .coupon-section button {
+      padding: 7px 16px;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .coupon-section button:hover {
+      background-color: #218838;
+    }
+    .coupon-message {
+      margin-top: 8px;
+      font-size: 1em;
+      color: #28a745;
+      min-height: 22px;
+    }
+    .container {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      width: 95%;
+      max-width: 350px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      padding: 18px;
+      text-align: center;
+    }
+    .container h1 {
+      font-size: 19px;
+      margin-bottom: 12px;
+      color: #333;
+    }
+.tip-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tip-btn {
+  background-color: #f9f9f9;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  padding: 14px 22px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.tip-btn:hover {
+  background-color: #eafae1;
+  border-color: #34a853;
+  box-shadow: 0 3px 8px rgba(52,168,83,0.15);
+  transform: translateY(-2px);
+}
+
+.tip-btn.selected {
+  background-color: #34a853;
+  color: white;
+  border-color: #34a853;
+  box-shadow: 0 4px 8px rgba(52,168,83,0.3);
+  transform: scale(1.05);
+}
+
+.tip-btn.custom {
+  background-color: #fff8e1;
+  border-color: #ffca28;
+}
+
+.tip-btn.custom:hover {
+  background-color: #fff3cd;
+  border-color: #ffb300;
+}
+
+
+    .most-tipped {
+      border-color: #4caf50;
+      background-color: #e8f5e9;
+    }
+    .custom-tip {
+      background-color: #fff5e5;
+    }
+    .add-details, .cancellation-policy {
+      text-align: left;
+      margin-top: 13px;
+    }
+    .add-details a {
+      color: #007bff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .add-details a:hover { text-decoration: underline; }
+    .cancellation-policy p {
+      font-size: 13px;
+      color: #666;
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
+    .delivery-instructions {
+      background-color: #fff;
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      text-align: center;
+      width: 95%;
+      max-width: 350px;
+      margin-top: 18px;
+      margin-bottom: 24px;
+    }
+    .delivery-instructions h2 {
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+    .instruction-container {
+      margin-bottom: 12px;
+    }
+    .instruction {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      justify-content: flex-start;
+    }
+    .record-btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 18px;
+      cursor: pointer;
+      font-size: 15px;
+      text-align: center;
+    }
+    .record-btn:hover { background-color: #218838; }
+    label {
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    input[type="checkbox"] {
+      margin-right: 7px;
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+    .proceed-button {
+      display: block;
+      width: 100%;
+      background: #28a745;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1em;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .proceed-button:hover { background: #218838; }
+    .delivery-container {
+      width: 95%;
+      max-width: 400px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+      overflow: hidden;
+      padding: 22px;
+      margin-top: 12px;
+      margin-bottom: 30px;
+    }
+    .delivery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+    .icon img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #e0e0e0;
+    }
+    .delivery-details {
+      flex-grow: 1;
+      margin-left: 12px;
+    }
+    .location { font-weight: bold; color: #000; }
+    .address { font-size: 1em; color: #666; }
+    .change-btn {
+      background-color: transparent;
+      color: #28a745;
+      border: none;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .change-btn:hover { text-decoration: underline; }
+    .payment-btn {
+display: inline-block;
+width: 100%;
+margin-top: 18px;
+padding: 14px;
+background-color: #28a745;
+color: #fff;
+font-size: 1em;
+font-weight: bold;
+border: none;
+border-radius: 7px;
+cursor: pointer;
+margin-bottom: 4px;
+text-align: center;
+text-decoration: none;
+transition: background 0.2s, box-shadow 0.2s;
+}
+
+.payment-btn:hover,
+.payment-btn:focus {
+background-color: #218838;
+box-shadow: 0 0 8px #28a745;
+outline: none;
+}
+a{
+  text-decoration: none;
+}
+
+.billing-chart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+canvas {
+  width: 100% !important;
+  max-width: 500px; /* increase overall chart size */
+  height: 500px !important; /* make it taller */
+  margin: 0 auto;
+}
+
+.billing-flex {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+
+  </style>
+  
+</head>
+<body>
+  <nav>
+<h1><img src="C:\Users\Anand mehta\Downloads\MINUTE MART LOGO.jpg.jpg" height="70" width="70"></h1><br>
+<a href="page1.html">HOME</a>
+<a href="page3.html">PRODUCT</a>
+<a href="page5.html">CONTACT US </a>
+<form class="search-bar" action="/search" method="GET">
+<input type="text" name="q" placeholder="Search...">
+<button type="submit">Search</button>
+</form>
+<a class="login" href="page2.html" class="login button">LOGIN</a>
+<a href="page4.html" class="add-to-cart-nav-btn">GO TO CART</a>
+</nav>
+  <div class="main-flex">
+    <!-- Example Left Side (Product Images/Info) -->
+    
+    <div class="main-left">
+    <h2 style="text-align:center; color:#28a745;">Billing Overview</h2>
+    <canvas id="billingChart" width="500" height="400"></canvas>
+
+  </div>
+    <!-- Cart & Sections -->
+    <div class="main-right">
+      <div class="cart-header">My Cart</div>
+      <div id="cart-items" class="item-list"></div>
+
+
+      <!-- Billing Summary Section START -->
+      
+<div id="billing-summary" class="billing-summary" style="margin-bottom:22px;">
+  <div class="summary-row" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;">
+    <span>Subtotal</span><span id="subtotal-value">₹0</span>
+  </div>
+  <div class="summary-row" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;">
+    <span>Discount</span><span id="discount-value">₹0</span>
+  </div>
+  <div class="summary-row" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;">
+    <span>Delivery Charges</span><span id="delivery-value">₹0</span>
+  </div>
+  <div class="summary-row" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;">
+    <span>Taxes (GST)</span><span id="taxes-value">₹0</span>
+  </div>
+  <div class="summary-row" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;">
+    <span>Tip</span><span id="tip-value">₹0</span>
+  </div>
+  <div class="summary-row grand-total" style="display:flex;justify-content:space-between;font-weight:bold;padding:12px 0;font-size:1.15em;color:#28a745;">
+    <span>Grand Total</span><span id="grandtotal-value">₹0</span>
+  </div>
+</div>
+<!-- Billing Summary Section END -->
+
+      <div class="coupon-section">
+        <input type="text" id="couponCode" placeholder="Enter coupon code">
+        <button onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="couponMessage" class="coupon-message"></div>
+
+      <!-- Delivery Tip Section -->
+      <div class="container">
+        <h1>Tip your delivery partner</h1>
+        <p>Your kindness means a lot! 100% of your tip will go directly to your delivery partner.</p>
+       <div class="tip-buttons">
+    <button class="tip-btn" onclick="selectTip(20)">₹20</button>
+    <button class="tip-btn" onclick="selectTip(30)">₹30</button>
+    <button class="tip-btn" onclick="selectTip(50)">₹50</button>
+    <button class="tip-btn custom" onclick="promptCustomTip()">Custom</button>
+  </div>
+        <div class="add-details">
+          <a href="#">Ordering for someone else?</a>
+        </div>
+        <div class="cancellation-policy">
+          <p><strong>Cancellation Policy</strong></p>
+          <p>Orders cannot be cancelled once packed for delivery. In case of unexpected delays, a refund will be provided, if applicable.</p>
+        </div>
+      </div>
+
+      <!-- Delivery Instructions -->
+      <div class="delivery-instructions">
+        <h2>Delivery instructions</h2>
+        <div class="instruction-container">
+          <div class="instruction">
+            <button class="record-btn">
+              <img class="imgk" width="18" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY4g1tznbDDTIpRr_P06q84hIo3-nuyICiRvM2ZhVElxejrJeF">Press here and hold
+            </button>
+          </div>
+          <div class="instruction">
+            <label>
+              <input type="checkbox">
+              <img width="18" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKT4zd4rZERuPaVdMO7IP_P9X1Kri79B_pl3C2ZMNQYT8dPKP1">
+              Avoid calling
+            </label>
+          </div>
+          <div class="instruction">
+            <label>
+              <input type="checkbox">
+              <img width="18" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh-fM3gu8iCt7xk0Fw_1XrRD2Co9aeZp-jtkyA4HiMr_q1KAR0">
+              Don't ring the bell
+            </label>
+          </div>
+        </div>
+        <a  href="page2.html"><button id="proceed-btn" class="proceed-button">Login to Proceed</button></a>
+
+      </div>
+      
+      <!-- Delivery Address Section -->
+      <div class="delivery-container">
+        <div class="delivery-header">
+          <div class="icon">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_UlT9m0oh14WQefBz8OAo-84L1xrozuVDkg&s" alt="College Icon">
+          </div>
+          <div class="delivery-details">
+            <p>Delivering to <span class="location">College</span></p>
+            <p class="address">Kavya, Mahavir Education Trust Chowk, W.T Patil Marg, D P Rd, next to Duke's Company, Chembur, Mumbai, Maharashtra 400088</p>
+          </div>
+          <button class="change-btn">Change</button>
+        </div>
+       <a href="payment.html" class="payment-btn" id="payment-btn">Select payment option</a>
+
+      </div>
+    </div>
+  </div>
+  <!-- ✅ Add Chart.js before your custom script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    function promptCustomTip() {
+  let customTip = prompt("Enter your custom tip amount:");
+  if (customTip && !isNaN(customTip) && Number(customTip) > 0) {
+    window.selectedTip = Number(customTip);
+
+    // Highlight the "Custom" button
+    document.querySelectorAll('.tip-btn').forEach(btn => btn.classList.remove('selected'));
+    document.querySelector('.tip-btn.custom').classList.add('selected');
+
+    // Update the billing summary with new tip
+    const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+    updateBillingSummary(cartItems);
+  } else {
+    alert("Please enter a valid number for the custom tip.");
+  }
+}
+
+    function applyCoupon() {
+      const couponCode = document.getElementById('couponCode').value;
+      const couponMessage = document.getElementById('couponMessage');
+      if (couponCode === 'SAVE20') {
+        couponMessage.textContent = 'Coupon applied! You saved ₹20.';
+      } else {
+        couponMessage.textContent = 'Invalid coupon code.';
+      }
+    }
+    document.querySelector('.record-btn').addEventListener('mousedown', () => {
+      alert('Recording started!');
+    });
+    document.querySelector('.record-btn').addEventListener('mouseup', () => {
+      alert('Recording stopped!');
+    });
+    document.querySelector('.change-btn').addEventListener('click', () => {
+      alert('Change delivery address clicked!');
+    });
+    document.querySelector('.payment-btn').addEventListener('click', () => {
+      alert('Proceeding to payment options!');
+    });
+    // Improved cart rendering - removes iD Soft and Creamy Paneer
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+cart = cart.filter(item => !item.name.toLowerCase().includes("soft and creamy paneer"));
+
+// Group identical items by name and details only
+const grouped = {};
+cart.forEach(item => {
+  let key = item.name + "|" + item.details;
+  let qty = Number(item.quantity) || 1; // Use 1 if not set or not a number
+  if (!grouped[key]) {
+    grouped[key] = { ...item, quantity: qty };
+  } else {
+    grouped[key].quantity += qty;
+  }
+});
+
+function selectTip(amount) {
+  window.selectedTip = amount; // or use a state variable
+  updateBillingSummary(items); // make sure the items array is accessible here
+}
+// Render grouped cart items
+function renderCart() {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  // If you want to filter Soft and Creamy Paneer, uncomment the next line:
+  // cart = cart.filter(item => !item.name.toLowerCase().includes("soft and creamy paneer"));
+
+  // Group identical items by name and details only
+  const grouped = {};
+  cart.forEach(item => {
+    let key = item.name + "|" + item.details;
+    let qty = Number(item.quantity) || 1; // Use 1 if not set or not a number
+    if (!grouped[key]) {
+      grouped[key] = { ...item, quantity: qty };
+    } else {
+      grouped[key].quantity += qty;
+    }
+  });
+
+  const cartDiv = document.getElementById('cart-items');
+  cartDiv.innerHTML = "";
+  const items = Object.values(grouped);
+  if (items.length === 0) {
+    cartDiv.innerHTML = "<p>Your cart is empty.</p>";
+    updateBillingSummary([]); // pass [] to keep summary at 0s
+    return;
+  }
+  let total = 0, originalTotal = 0;
+  items.forEach(item => {
+    let unitPrice = 0;
+    if (item.price !== undefined && item.price !== null && item.price !== "") {
+      if (typeof item.price === 'string') {
+        unitPrice = parseInt(item.price.replace(/[^\d]/g, ''), 10);
+      } else if (typeof item.price === 'number') {
+        unitPrice = item.price;
+      }
+    }
+
+    let originalUnit = unitPrice;
+    if (item.originalPrice !== undefined) {
+      if (typeof item.originalPrice === 'string') {
+        originalUnit = parseInt(item.originalPrice.replace(/[^\d]/g, ''), 10);
+      } else if (typeof item.originalPrice === 'number') {
+        originalUnit = item.originalPrice;
+      }
+    }
+
+    const priceValue = unitPrice * item.quantity;
+    const originalValue = originalUnit * item.quantity;
+    total += priceValue;
+    originalTotal += originalValue;
+
+    cartDiv.innerHTML += `
+      <div class="item-container">
+        <img src="${item.image}" alt="${item.name}" class="item-image">
+        <div class="item-details">
+          <div class="item-name">${item.name} <span style="color:#28a745;">×${item.quantity}</span></div>
+          <div class="item-desc">${item.details}</div>
+          <div class="item-price">
+            ₹${priceValue} (${item.quantity} × ₹${unitPrice})
+            ${originalUnit > unitPrice ? `<span style="text-decoration:line-through;color:#888;margin-left:8px;">₹${originalValue}</span>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  updateBillingSummary(items);
+}
+//chart js 
+let billingChart;
+
+function renderBillingChart(subtotal, discount, delivery, tax, tip) {
+  const ctx = document.getElementById('billingChart').getContext('2d');
+  const data = {
+    labels: ['Subtotal', 'Discount', 'Delivery', 'Tax', 'Tip'],
+    datasets: [{
+      data: [subtotal, discount, delivery, tax, tip],
+      backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56', '#4BC0C0', '#9966FF'],
+      hoverOffset: 10
+    }]
+  };
+
+  const options = {
+    plugins: {
+      legend: { position: 'bottom' },
+      title: { display: true, text: 'Cart Billing Breakdown' }
+    }
+  };
+
+  if (billingChart) billingChart.destroy(); // avoid duplicates
+  billingChart = new Chart(ctx, { type: 'doughnut', data, options });
+}
+
+
+
+// Update billing summary to take the cart as a parameter
+function updateBillingSummary(items = []) {
+  let selectedTip = Number(window.selectedTip) || 0;
+  console.log(items);
+  console.log('Billing Items:', items);
+
+  const GST_RATE = 0.05;
+  const DELIVERY_CHARGE = 30;
+  let subtotal = 0;
+ items.forEach(item => {
+  let price = 0;
+  let quantity = Number(item.quantity) || 1;
+
+  // Extract unit price from strings like "₹150 (5 × ₹30)"
+  if (typeof item.price === 'string') {
+    let unitPriceMatch = item.price.match(/×\s*₹?(\d+)/);
+    if (unitPriceMatch) {
+      price = parseFloat(unitPriceMatch[1]);
+    } else {
+      let priceMatch = item.price.match(/₹(\d+)/);
+      if (priceMatch) price = parseFloat(priceMatch[1]);
+    }
+  } else if (typeof item.price === 'number') {
+    price = item.price;
+  }
+
+  subtotal += price * quantity;
+});
+
+
+
+  appliedDiscount = (document.getElementById('couponMessage').textContent.includes('saved')) ? 20 : 0;
+  let delivery = subtotal >= 500 ? 0 : subtotal === 0 ? 0 : DELIVERY_CHARGE;
+  let tax = Math.round((subtotal - appliedDiscount) * GST_RATE);
+  let grandTotal = subtotal - appliedDiscount + delivery + tax + selectedTip;
+
+  document.getElementById('subtotal-value').textContent = `₹${subtotal}`;
+  document.getElementById('discount-value').textContent = appliedDiscount ? `–₹${appliedDiscount}` : '–₹0';
+  document.getElementById('delivery-value').textContent = delivery ? `₹${delivery}` : 'Free';
+  document.getElementById('taxes-value').textContent = `₹${tax}`;
+  document.getElementById('tip-value').textContent = selectedTip ? `₹${selectedTip}` : '₹0';
+  document.getElementById('grandtotal-value').textContent = `₹${grandTotal}`;
+  document.getElementById('tip-value').textContent = selectedTip ? `₹${selectedTip}` : '₹0';
+renderBillingChart(subtotal, appliedDiscount, delivery, tax, selectedTip);
+
+}
+
+// Call renderCart ONLY ONCE on load
+renderCart();
+
+//localStorage.clear();
+//add tip to main bill
+function selectTip(amount) {
+  window.selectedTip = amount;
+
+  // Highlight selected button visually
+  document.querySelectorAll('.tip-btn').forEach(btn => btn.classList.remove('selected'));
+  const buttons = document.querySelectorAll('.tip-btn');
+  buttons.forEach(btn => {
+    if (btn.textContent.includes(amount)) btn.classList.add('selected');
+  });
+
+  // Update billing immediately when tip is selected
+  const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+  updateBillingSummary(cartItems);
+}
+// Always refresh and render the latest cart data on page load
+window.onload = function() {
+  localStorage.removeItem("cartRefreshed"); // optional: prevent caching flag
+  renderCart(); // re-render cart items
+};
+window.onload = () => localStorage.clear();
+
+
+
+
+
+
+ 
+
+  </script>
+</body>
+</html>

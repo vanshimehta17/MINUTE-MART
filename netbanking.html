@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Net Banking Payment</title>
+  <style>
+    .container { max-width: 400px; margin: 40px auto; padding: 22px; border-radius: 10px;
+      box-shadow: 0 2px 10px #17a2b822; background: #fff; }
+    label { display: block; margin-top: 12px; }
+    select, input, button { width: 100%; padding: 9px; margin-top: 7px; border-radius: 4px; border: 1px solid #ddd; }
+    .pay-btn { background: #17a2b8; color: #fff; font-weight: bold; border: none; margin-top: 18px; }
+    .pay-btn:hover { background: #10707a; }
+    .error { color: #c00; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Net Banking Payment</h2>
+    <form id="netForm">
+      <label>Select Bank</label>
+      <select id="bankSelect">
+        <option value="">--Select--</option>
+        <option value="SBI">State Bank of India</option>
+        <option value="HDFC">HDFC Bank</option>
+        <option value="ICICI">ICICI Bank</option>
+        <option value="AXIS">Axis Bank</option>
+        <option value="IOB">Indian Overseas Bank</option>
+      </select>
+      <label>User ID</label>
+      <input type="text" id="bankUser" required>
+      <label>Password</label>
+      <input type="password" id="bankPass" required>
+      <button type="button" onclick="loginBank()" class="pay-btn">Pay Now</button>
+      <div id="bankMsg"></div>
+    </form>
+  </div>
+  <script>
+    function loginBank() {
+      var bank = document.getElementById('bankSelect').value;
+      var user = document.getElementById('bankUser').value;
+      var pass = document.getElementById('bankPass').value;
+      var msg = document.getElementById('bankMsg');
+      if(bank === "") {
+        msg.textContent = "Please select a bank.";
+        msg.className = "error";
+        return;
+      }
+      if(user.length < 3 || pass.length < 3) {
+        msg.textContent = "Please enter valid credentials.";
+        msg.className = "error";
+        return;
+      }
+      msg.textContent = "Payment Successful!";
+      msg.className = "";
+      window.location.href = "successful.html";
+    }
+  </script>
+</body>
+</html>

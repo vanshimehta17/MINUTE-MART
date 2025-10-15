@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>CSS Template</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+display: flex;
+align-items: center;
+background-color: #333;
+padding: 10px;
+color: white;
+}
+nav h1 {
+color: #4CAF50;
+margin: 0;
+font-size: 24px;
+font-weight: bold;
+}
+nav a {
+color: white;
+text-decoration: none;
+padding: 14px 16px;
+transition: background-color 0.3s;
+margin-left: 20px;
+}
+nav a:hover {
+background-color: #111;
+}
+
+.sidenav {
+  height: 100%;
+  width:40%;
+  z-index: 1;
+  top: 70px;
+  left: 0;
+  background-color: white;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-top: 20px;
+  padding-bottom: 200px;
+}
+
+.sidenav a {
+  color: black;
+  padding: 16px;
+  text-decoration: none;
+  display: block;
+  display: flex;
+  align-items: center;
+}
+
+.sidenav a img {
+ margin-right: 10px;
+}
+
+.sidenav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.content {
+  padding-left: 20px;
+  padding-bottom:96px;
+}
+
+.square {
+  height: 100px;
+  width: 100px;
+  background-color: #333;
+  font-size: 20px;
+  text-align: center;
+  color: #4CAF50;
+  text-align: left;
+   text-decoration: none;
+   
+}
+
+.contain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ padding: 5px;
+  background-color: rgb(255, 255, 255);
+  margin-left:220px;
+  text-decoration: none;
+font-size: 20px;
+}
+.contain:hover {
+background-color: rgb(255, 255, 255);
+ }
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+li {
+  margin: 0 10px;
+}
+
+li a {
+  display: block;
+  color: #000000;
+  text-align: center;
+  padding: 14px 16px;
+}
+
+li a:hover {
+  background-color: rgb(142, 242, 79);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width:120%;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  position: fixed;
+  padding: 1px;
+  text-align: center;
+  background-color: #fff;
+  position: relative;
+  max-height: 300px;
+  overflow-y: auto;
+  width:100%;
+}
+
+.product-card img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  font-size: 1em;
+  margin: 10px 0;
+}
+
+.product-card p {
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.product-card button {
+background-color: #4CAF50; /* Green */
+color: white;
+padding: 10px 20px;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+font-size: 14px;
+display: block;
+margin: 10px auto;
+transition: background-color 0.3s ease;
+}
+
+
+
+.info {
+float: left;
+margin-right: 20px;
+ }
+.info h2 {
+
+ margin: 0;
+ font-size: 28px;
+ font-weight: bold;
+ }
+ .info p {
+ margin: 0;
+ font-size: 20px;
+ }
+.dropbtn {
+  background-color: white;
+  color: black;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: white;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover .dropbtn {
+  background-color: white;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width:100%;
+max-width: 800px;
+
+}
+
+.search-bar input[type="text"] {
+    padding: 8px;
+    border:1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+flex-grow: 1;
+}
+
+.search-bar button {
+    float:right;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-left: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.search-bar button:hover {
+    background-color: #45a049;
+}
+.header {
+display: flex;
+ justify-content:
+ space-between;
+ align-items: center;
+ padding: 20px; }
+ 
+.add-btn {
+background-color: #4CAF50; /* Green */
+color: white;
+padding: 10px 20px;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+font-size: 14px;
+display: block;
+margin: 10px auto;
+transition: background-color 0.3s ease;
+}
+.add-btn:hover {
+background-color: #45a049;
+}
+.add-to-cart-nav-btn{
+padding: 14px 14px;
+background-color: #4CAF50;
+color: white;
+text-decoration: none;
+border-radius: 4px;
+margin-left: 10px;
+transition: background-color 0.3s;
+}
+.button {
+  display: inline-block;
+  padding: 15px 25px;
+  font-size: 24px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  color:black;
+  background-color:white;
+  border: none;
+  border-radius: 15px;
+}
+
+.button:active {
+  background-color: white;
+  box-shadow: 0 5px #666;
+  transform: translateY(4px);
+}
+.section { margin: 20px;
+ padding: 20px;
+background-color: #f8f8f8;
+ border-radius: 8px;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+.section h2 { font-size: 24px; margin-bottom: 10px; } .section p { line-height: 1.6; margin-bottom: 20px; }
+
+.tainer{
+display: flex;
+
+}
+.section{
+width:100%;
+}
+.footer {
+      background-color: #f9f9f9;
+      padding: 20px 40px;
+    }
+
+    .footer .links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .footer-column {
+      margin-bottom: 20px;
+    }
+.footer-row {
+      margin-bottom: 20px;
+    }
+
+   .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-column ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-column ul li {
+      margin-bottom: 5px;
+    }
+    .footer-column ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+    .footer-column ul li a:hover {
+      text-decoration: underline;
+    }
+    .footer .social-icons {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    .footer .social-icons a img {
+      width: 30px;
+      height: 30px;
+    }
+    .footer .copyright {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #777;
+    }
+div.mycontainer {
+  width:100%;
+  overflow:auto;
+}
+div.mycontainer div {
+  width:50%;  
+  float:left;
+}
+
+ .add-btn, .plus-btn, .minus-btn {
+  background: linear-gradient(90deg, #43ea69 0%, #28a745 100%);
+  color: white;
+  border: none;
+  padding: 12px 0;
+  width: 98%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 8px;
+  user-select: none;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 9px rgba(44, 62, 80, 0.1);
+}
+
+.plus-btn, .minus-btn {
+  width: 46px;
+  font-size: 22px;
+  margin: 0 8px;
+  padding: 6px 0;
+  min-width: 46px;
+  border-radius: 50px;
+}
+
+.add-btn:hover, .plus-btn:hover, .minus-btn:hover {
+  background: linear-gradient(90deg, #28a745 0%, #43ea69 100%);
+  box-shadow: 0 4px 13px rgba(44, 62, 80, 0.18);
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.count {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 32px;
+  text-align: center;
+  color: #222;
+  margin: 0 6px;
+}
+
+
+</style>
+</head>
+<body>
+<nav>
+<h1><img src="C:\Users\Anand mehta\Downloads\MINUTE MART LOGO.jpg.jpg" height="70" width="70"></h1><br>
+<a href="page1.html">HOME</a>
+<a href="page3.html">PRODUCT</a>
+<a href="page5.html">CONTACT US </a>
+<form class="search-bar" action="/search" method="GET">
+<input type="text" name="q" placeholder="Search...">
+<button type="submit">Search</button>
+</form>
+<a class="login" href="page2.html" class="login button">LOGIN</a>
+<a <button class="add-to-cart-nav-btn"href="page4.html">GO TO CART</button> </a>
+</nav>
+
+ 
+<nav class="contain"><marquee>
+<ul>
+<li><a href="fruits.html">Vegetables &Fruits</a></li>
+<li><a href="milk.html">Dairy</a></li>
+<li><a>Munches</a></li>
+<li><a>Cold drinks & Juices</a></li>
+<li><a>Instant & Frozen Food</a></li>
+<li><a>Tea,Coffee & Health Drinks</a></li>
+<li><a>Bakery & Biscuits</a></li>
+<li><a>More</a></li>
+
+</ul>
+</marquee>
+</nav>
+
+<div class="tainer">
+<div class="sidenav">
+  <a href="page3.html"><img src="https://5.imimg.com/data5/BF/CJ/MY-11123849/200-gram-plain-tofu-28soya-paneer-29-500x500.jpg" height="60" width="60"><b>Paneer & Tofu</a>
+
+    <a href="cereal.html"><img src="https://images.kglobalservices.com/www.kelloggs.in/en_in/product/product_6788880/prod_img-940092_in_08901499009715_2202030323_p_1.png" height="60" width="60">Muesli & Granola</a>
+    
+    <a href="oats.html"><img src="https://m.media-amazon.com/images/I/71ER8evNUML.jpg" height="60" width="60">Oats</a>
+    
+    <a href="yogurt.html"><img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=360/app/images/products/sliding_image/329549a.jpg?ts=1690805806" height="60" width="60">Curd & Yogurt</a>
+    
+     <a href="milk.html"><img src="https://w7.pngwing.com/pngs/998/299/png-transparent-milk-bag-buttermilk-amul-toned-milk-milk-cream-textile-material-thumbnail.png" height="60" width="60">Milk</a>
+    
+     <a href="bread.html"><img src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA3L3JtNjcxLWVsZW1lbnQtMDQ1LnBuZw.png" height="60" width="60">Bread & Pav</a>
+    
+     <a href="fruits.html"><img src="https://media.licdn.com/dms/image/v2/C4D12AQG-9JxiM3MyRg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1547522370684?e=2147483647&v=beta&t=2FPsxYzdNyKMxZqY9EZBdBCqlh9Bfp3vm8jq3XxNSuw" height="60" width="60">Vegetables and Fruits</a>
+     
+    
+    </div>
+
+<div class="content">
+ <div class="product-grid">
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/40162924_7-britannia-100-whole-wheat-bread.jpg" alt="Britannia Whole Wheat Bread">
+  <p class="name">Britannia Whole Wheat Bread</p>
+  <p class="details"></p>
+  <p class="price">₹45</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://m.media-amazon.com/images/I/71xCwxIDhTL.jpg" alt="Modern Multigrain Bread">
+  <p class="name">Modern Multigrain Bread</p>
+  <p class="details"></p>
+  <p class="price">₹50</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="data:image/webp;base64,UklGRqAWAABXRUJQVlA4IJQWAABwTQCdASq/AMkAPlEkjkUjoiEUrYT4OAUEsTdwuqiEDZ66edfKv2r8lvY2sH+S8iXP11v5PnM3+/+5/6F/7j1W/3X9w/cC/Wn9dPXP/Tn3J/uV6gP59/if+h/p/ds/53qd/sn+o9gD+tf1/1qfVK/sf/T9gn9kvTe/a/4Rf7Z/y/2w9qr/8+wB6AHVnZN8UfuLOdw39jGod80++X8LzV70eAK6n5WegX7efb+/61KfFPsBfqR/zPVb/seF59q/2HsB/0n+1+iL9a+eL6w/9nuEfzz+6f9313/YF+4///90f9jjHA0j8xp380TG86TquLFQtWc+FLTOuxj8W+Lb9eUhep53fg6IOdOzPEz1iY8Vvyt8W97vjc7oppgRVXd6o5HqCTl78VTHewN/nEySA9fz6zhkvb4iuEQWlxWjj0ANwvJQnLlIwTCYj16ew2RnG2Q5GyWmXVS10SYwXL8cwPKb0lOxZ3H4bSH1rVGVdt9eIBYc6Yw2iFEor2AubminujdENqWs8fYMxD8OhtKEbLRLbrCMOJUj0I0KxugEeTU9DPzQzA/pdNEOh43zPhfJOB6RLqJxOOQC/yMS907v/br1Z46n/CwhR012+qVHEzXHhso3EwyboX0dST7Z4JeNdibQSlBZuMNnyl58eikjYbKNxL0axklXbWG6nUTmnRvMsvALX0f4Aev2ZsWcFNk5Pf+xuMxbLkPGW9yFfoeJI3PmqNB9SFkfHkCgPE+iI2GyjcTIhA7HxKpaIXvPsFl3rURRcL4tFtPWWuNA33PmqpqbJyfFJlfT1HQUH/HCHvUk+W+vf214a/4+IxkH2jpPJ3vuu8ZAAP7/03JWgM2TUN541//ECHV7AIZThiOmEn//VFw/BLaWyoddI//BZUTzyhcfS4Jxfcr9jQsE43TZa+nV6mea+Pn5zT2vI5t6/ys3E39CHPSlVisBUW3n1BOFw/60NJ31fzZ6Mdvd6fWkiRi5xHwi4yrnneegD1nXR6i5Zt3MJGrL1hNxfvuTShRq0BBPiFJr0K6Z+hESP7hsyByOF6nUEQYSHzQZp++iO7bdBK0TWC0+zJXjBMP1N9KoMvfyfMd/ugIjTE+LkBQyUVoZ8aKIw625tnuloGJfsJKOWibOXWn7XNsrp6IMkDz9oEhxA0tHmbEVBOf/2+yfy+z7cJegYBTSnrj/52M46GuOj7yUuPgI32JSW9kYZnk2c+fAUCtPYljbRJ1+ioXBVf7zADiXq9irTkkvEaRVuDDd1op0Ex8B9kKs2pGe46o51JAKnb2Q6AUn95WBB+WE0svvoxCEHO7qxzOs7be0YeqSpvM+LEFd/QH8IbkwgbpjrWtCT0pPNk6o2aHNhfWE5lVHou1AboNJZNYbRTm9oyFs7GIEiaPxbBmP8w3JxSiCAoB7VvKQmOX19Ewt3SomoaHsyRAGU6D4viRE54PfHnsPFKXCgouemOZceb3U4BwHtb5BvdrUd8/KaaOcZAYhn/ipQ0TQ4dQcsQ5eDpRsIigHTmphf8zA1YBI8PZH2CkXQFdxqosOjMSS3cwAFYz/qbpFycZSzeCkAtREfE03TJHjOWoM4Hp2pHvgdZarPggsvOl8MKQTHve8MDozkvW/3kS6RxKQYYT/r/RVzgzJh3wDuSbbe9Y63SZalfmbqOIJ4mUh06xsIX7+z1eXPPvh1nSY3z4q0e4CMRrfTAd2ntKyLad5/ME945YgyBpuVlqj8HFu384FG2aT+vZuHAANvq1d13sdlvqjLLEadZDJiKXv2w/8EJAb1u4ag9TmZVeW4Au4iNlK6MS9VtuW5pLF3wkjZ0oJMbJb18glLeifd9a3+UFKdaJspPDaoTeC6YsLanHygLM7wCopgzbMpByCLOtYMWRmCsfuKb0pQEtP/nnMJFQfQP2cfVwAIZw9jBzIlXry0lWSkLl1yCdlbFmn65YL9j0BnwP+oRmpFOROjQgrzkFBS9ZNQY1C435xWqV1I7IHHNxLM+d9zXIeUSYRqZbzM7B09O114wOSVM8q/GQJbvVIDt/eiRdb9mXEHRDK3y0qK8k7NHuKN81slEOlOzRnRzBjKROjmbGB3x2lvGJihTKtMHFhfVXdB/rTaegLFhw9AN30COQoZflxo5+6xLK7NVif2aYDQ0trAVx/yyxs9tHIZPfXSy349Fk62BcC0mk5fkmg/fGtIvg8xe1ozD4HDbKiDZlaCpZljmx6RQgJBRkOIgJUpb7jipogEn/aEwIzCXizDXslg2/nneyD+ewOixiPCuICwZzE4HQ2Ev94Qvvehp/qn8FkG1rRgCGnHKUWqT7imN5XvSsIITYiUhbHooFSNnx0dC6rkHH6QOAc6PvLI0RoB/cHOl7grR1Ulb2wplgN5jJPgombR8FzQari8+XTIxmBu0n773LTv3JL81+CHEwGjEzRNj43cJJtj2bC0LB/DGE4FDt0J/eWqIRCjL+vN5KTFMaors6lKjtdInztEDApfX4bKr7o8Jl43UXMEVu1LD/MjZIq+ODQEzIl4m3YkHnLX+CHNPCsw6C7FnsvS5IpQJklJAzWxga1IEgOhAztgmmx2s28gjXkjJoWw8NPvNg0Mtq/tWQDAqx7y1ZzCEnMNZhs/wgDPMsNiZS3Bwm2X8NtDHeVo6qtBFAHG+ymhpc8qllT4kDPNo8dcnDmDFP2nMek9Hw5w1sOpsGeMG7B4UkWUho8+0BvrZ4yRpLRhtPKXHWpbm12s99n607+iYx945DNIgpgLg7bnZUGdATrZYb00xCs4jkHCldCgn/HsUX6YPpq8hRyGaV3qAUbpb6q18PJL9+dM/pK+lnWNagPKFXjRGMGnkc2GyIcHbADX7ayaK/FzwmcVKzSEmPpy3BQAQkWeHepxxj00oubgGFDcda8yyG2SmjyLW+OxmKa+Thf7il/CNJpz4y/k3cQJWpwzCZ9D+aXjFzQSYH1c1FwQWiZNQ68uaSdSYB8Cmn0iSuFUnFQnwoahJD4q2WfaYfaDdAirMkt84YgEgqsaSKiZJQRlDWo3G6ZBppV8zjMq7r5vkc0Cojxl0gYF9F074IyhzyumWU5zxCxKaKSDbhaxgCYEiXTZr3XFJvbbc3NkBM287JUwYCcvs0xQJNwlxhVfvioe9b0VJ4U078MzvcIMFAKovcF2urq1+JIjLvrxMcX2/iTmBpCCEqB9xIEuXxaltKJV3nQabpX+M6X+2lfejT6NXbCE6Tyh+gmivqGYtAQXaKvNc2YiOdGqxreV179TPdLJHE5KaeQEeHzrwNWQH1qPM7K7FGVBofiJPpgzIt0NtdY7z2GoeuPPXOlfZC7GfxddeuwOi8vWl86rJ/e/If242hxcIVvdUEyEIMhlh8E1IKE19JnZu/orW4fysakzVrnq1F4sjJg86s9maYacbEarpwUDm51x/HapQB81aOJ7FEUFloA3hyIz1EOSVVtPPJ/4f9tuPHFqEuwIR0cbcmf2xPwBxXovag7XDh5lOhRU38QHzsenOGK4sq0avphWjowFyf4uIZMiWznU8kmPP/7MTP2uHT4O0lEfDKDYcq4V7R6ecjRu9XWQZK0XcZFd6P5DLjVbYwZOuCXX0Xog05LW09nGxbqp/qxTd0pPxPpgzHGXbiTx5mevc8wtyQ5HwlHzkvyGKImK9Nqc5k3XmWylAHvo1GgbNso9Iuloyfpvukf8JnXErwVxQn+/61fIbxbsPbsCIVv672h5NOJ/LQ7zaLeVHdgVyiECS2vAT1jV54XTckaciY1mOgzuwx14zvOYVxqHxU61lytFrxMab/nIIrE6uZ6Vo9RIqmOAfqdztT/HWawi7cGAQUaBBPFesG5rSA4pHP3YhlkdwWFLbFB/pRQyIktHh5ka/q4wLXBBVv9atOVAJ7/4udGr38fZMp4xUz1YjmSX/plAoByeIcU5TXCB9WWn81aV8c3pDICLXzZUplTK/q4O5TF9m5lK4Wa+zh3x955Vu95+w1weuVOqz5lQZHW5Fmlrz+y9sx6sO8HRhOVtcyFhZ+/pjjQUh3yDVod3tDJd2d1cXxE4n1IDnJkM63Bd9UbM5jyLfO5tXh5XkkkhoWetU4sFGXRL8/g39eAdCfkDj/JZFKHRrKBoFt3BENs9KBWE8lmRS+FIQ+QFywFQfkTqXM2izZId6j2IQqqyMwztehIRliH6Rtwl1B99r2sGfj1JKjFTojqm6B+NVf/XFaRLE8vnZrpymHuw95FK17YXhJXsYw/FsH7x7EfLbE6b8eL8XiP/NRNnzzMKfxwDnA15MEVdyUf2rVIsUQRHnJJT1AOBdSmnq/ZIXFmDlX2OCC5w4GItS1lg9LocpvlgFxQdtmj50r3vaPvTXCUpyqgCywtrzqrcXVQEyps0mKCCHMHjrxnwGBwBNtpJwtlFTFk81tHx7XTWiy4CHB960xCUDdk/UYT1e40bt/FIOLPTjL9YuzH+wVYYA+dh+U1Kjzx9adrdU0fqcQAB+8rcfIUzHVKL+UIdLb82YWLgMVkUpaGkOW+MwcaC1FdlWSgVb/3ufMbLODy/p0wZsf/UU9Pa50xfZWz/3w2aqzv4AA972GoVyR12WxsgP7uFW77KedK/vmjLx/8JE5Sk0DjM4STNRasuHaOetvdjfcPg2L1QwmuAUH08wAQDeuJvRxrq3RiI6hbeOjSXFXYObscYQ7uDe4TlAd+9f2K63aRYWP4n6BUiV+9UK+8rPm09H3JytckLCfihILo90Y+qYQ6L5LjoF3kZ06ifIBBYjqop7FkTLjha50mqYackT2IcsNWSxpUGoT3KqxTCe0ajVDud0DaaHRx2WtzNKr1RpPh7RRLVduEKtOjIutXUnQcKBGIDKDtv1OK+xl6dTBSRG02TumgPxfHcEcG9vyfO3gqapebIJ1C0ehnNFL6s+b81w7UCa9oS+GpBsoEbU52cTDTbgul7W3D+E5wlhka9mdHRTmuGdVZcOk1XB8ynh40xacGUUEFGhKtQ1tlMsg/pXKGZXfCApZkCpWKlvXIxTy6JEw42JXcVKxLd9ECzzHxdD1aSd0qji3DhITM69u6DzXPF5qAQOKCHUxtURmkpFrlYQ6vBUb4DOq5tgwRp0zlzClsQmY8ezQqEREZIzzqoJaFP3sJce98S1OOk+mdbQrw0MX0ZH8S7QNPTsjcoPr9hcJYCaUKIvpfz3iBmjWtSpFdUfqJv9zkFSlUnjSmP8TDrhFQHm8+2Flr+W6XupOmA2t/ENbGX5fZWex+Ih2Ia/PeRq/77Er7zexkWevtbNMzLyKoqBVEHMLzdBR/6LJb+j5jK3Nfz5yjcsCDsFmQRF6FVoAP79kgBKtpmVe/7QbnCAXKmdkxgEJ5uFxctHCjPuwcmM0iUjSAziqrhRsEy6MiOzfYw9nm82Ce82wLYLRsvrJcMX0hc7ORkheUwMG7OxsQK2DzcDowS/LWwAdxnJHDpLFpX70fUUyZAFuzO+wquyoOfZB0CQq4D8h1TVCU8GnXrQnlzLxo1D75vHKoxYMWEguZOzNPARLFpbuHmsmn50CtFGA7Z13KXcMM3tSNKag0OgHSzcKFBP0cMWNm3VhlPVLBzbmXKwvDcAQKE2TLG9Cd0Ql0mbUKZpgCNbQsKd8untFhU2F7lPAMhXXCEnNllBH8+HrY8mdBeHFTmLI64aOqTjbL0gh2xMr/mHnKM/VHAnxgrujYMeJUvFQUBorL3j9/6X+3wGo+XDS6BXk80j3EJJaUyLXFCZ2+IN7t/XAtn2C2Tzf6IXQZib2NWwh+P54xvRqpeVZfZRttkSeGR7bwMyrVLWOeri4aAPGS8xruae25Fh9GTBd8wu6x55Le7W/ZtDN4F5GO8ESeaGCm8tecesUGndP9+f42jqFrE1DUjbt2p8Ae/nzgZ3GoROxatzsTiwqS8sGRP7b0oeByNVsIQPPcsN/sIPRbu/j7r9h0RLjJWsvxVZcIG2pFVK64vlUvEJYrXn/W+q36864PJZ6pXE2Tk+BcWfnPNsq9iPC/flHLTAH/3sq2k4/ock+B4fZHk0/UpZBsWH5NZSUE2Fg0UpPX48xfOyM/f2G5R+fzcHWSMqLE4dyvz6xAaFeb2p5Y1Tu6++PpdZq3ZF5kzBB3Rl8IxrTnVuXx+hjk1XOb7NtBbP/6ryV48RjAcb++1qHRQaLqg6XmfWrwemloiYlXeijpCjTXUrCQcIyNTCHC9UJqB2ccfO0/LbwvaN/hm75ry0e0/hfHxnsv9ZXTIeChYxv+kUd4xXYOC8ZtPgmsz62uj/iUOXhXdjxZMcGyIRH7X9orYbqNBd6YtKx83dkdO2z08cj0bx5FO0f/mlRqQ3G7+ql/ykr0jBNjjHtakOjRxkwckop2mwi+sJNb1s5rRknuodlH/ny39sON7Wa/HUmOfG5dfJK5ipAWsup9G1D8uW8ODOZvnxplUtiJMOtNOTVVDafkuJwQcAQKwZShir86OVtA5VcQNXMlphGBBO/biCKzBg7EwBIoqTXkiJbrVs6e1VoHKhnVLxG6ugrBPODdMiIYtSNGD9FppsZ0Ez7xFAubW/mEKdY4SIeSdIvQwFuKpt2Snl4DrcxeGkN039kG0mIiq6AG9FksNpPbMI/26D4+JU1buUcG7SDUW+AxyMlRXyC1OQ715ULBIzBQ6clxYQKR8Fn4obqLb2CZJG9i5EjHlDbO//XxVZfdW12cgQRVnl9AmfnkKBSfkNwfwbnNzlQ43p/UYoufKgLDyi523YnEWynXnzjPeDPOYHOn803UWD0lDshLqMfxcN6U0cgh55HX1cpfYpDIRnoHJtyjg8rTlhkbexh2VmeBkO1bYh0mmlZLry+kPVZhtS1H7ti6LpXl+DMylbqEhQ5cdH9MfZaFeaa699jvNxhrL3MYnlL9yZYrUU6VfQKMaujun7PUPrFovDNuZXSqhnl+ieudib4sCUKZby71axVkb+0ifS6fBPhHfNoRVoPLo95LfCAyRrZ1Q5JwST14Nz2+5JvqOHhF/6Nvtm3OXlI7z/7dVDdPPOG9DVhBNCbbMRS4m1GrzRzaPBZak413tPxTTnX6b1Lgd2UGShlHwVOSkgjyhEmAsjcUDoQDgJjdseNjNpSUoidYPZRBh6CXjArjv4yvRAKf9Rfypb07DX8Df4wP3/+6SMf9Xf1PDEOU3B/Dov77rVLgHtN/Vw0XvyFZTX4V+ZKYrrnHgMPSf6SmZ0sC6ly9fNKnEOauhTHSE7NXUqyOn1INb8HBAEqxzrV6UOJVsMqcDZXkM2XPFqKcluf4vyuuO9pX83g3Qlzik337yeTbhPFplLWgqAmpcdWnFlNrVu6bFsosUdOCKBBX6TVKZILoac0mTCQssram+FtQYiXNxe9UYKBWMhreRDJkf/gL4Jxn4ADxAw/nqdRTgabR39pLJurhJDZtawgkZzltNpZO6HQBgEKPxalHtxbbCl2QImdafyVzbrMhWzpjma4T633dIlf/nx4nZC2ANGqLac2sAIcAdn3jThNzgs7rfGb8EUPNb9uJiiRJnYeT5BlAv8At5hrPx7puLp0k0gjveUwWF1uFQ54XZPVN2cA89OB+zP1+1h4EJ/xJ7bdMetcFawrqznMcyVqFKaLXaX20UTpJ1xdBZSZMg8UxI2nRLAsrxb1R6KJrRO7ChTzaZvuyr13D8REkQguVveiadACPqAwr2rpMJsKZe1YwHO9ZOfruU/rYgRXsB9nQ0GesoDU0or/oKgAAAA==" alt="Amul Brown Bread">
+  <p class="name">Amul Brown Bread</p>
+  <p class="details"></p>
+  <p class="price">₹40</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCbyazVt9YGzb2eSOI1etHVhgKuQQLwVuUiw&s" alt="Harvest Gold White Bread">
+  <p class="name">Harvest Gold White Bread</p>
+  <p class="details"></p>
+  <p class="price">₹35</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/70001169_14-english-oven-bread-brown.jpg" alt="English Oven Brown Bread">
+  <p class="name">English Oven Brown Bread</p>
+  <p class="details"></p>
+  <p class="price">₹50</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/40037467_2-fresho-signature-artisan-bread-multigrain-pre-sliced.jpg" alt="Fresho Signature Multigrain Bread">
+  <p class="name">Fresho Signature Multigrain Bread</p>
+  <p class="details"></p>
+  <p class="price">₹55</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/40091805_5-britannia-atta-bread.jpg" alt="Britannia Atta Bread">
+  <p class="name">Britannia Atta Bread</p>
+  <p class="details"></p>
+  <p class="price">₹45</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://m.media-amazon.com/images/I/71cOUKdpUnL._UF894,1000_QL80_.jpg" alt="Modern Milk Bread">
+  <p class="name">Modern Milk Bread</p>
+  <p class="details"></p>
+  <p class="price">₹40</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://m.media-amazon.com/images/I/61XB3oTTg0L._UF894,1000_QL80_.jpg" alt="English Oven Garlic Bread">
+  <p class="name">English Oven Garlic Bread</p>
+  <p class="details"></p>
+  <p class="price">₹60</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://m.media-amazon.com/images/I/51Dr17DQsDL._UF894,1000_QL80_.jpg" alt="Harvest Gold Multigrain Bread">
+  <p class="name">Harvest Gold Multigrain Bread</p>
+  <p class="details"></p>
+  <p class="price">₹55</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/40212147_2-fresho-signature-chilly-cheese-toast.jpg" alt="Fresho Garlic Bread Loaf">
+  <p class="name">Fresho Garlic Bread Loaf</p>
+  <p class="details"></p>
+  <p class="price">₹65</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+<div class="product-card">
+  <img src="https://cdn.grofers.com/da/cms-assets/cms/product/dd28173d-dd86-4eb2-9526-4aee5b70a7ff.jpg" alt="Britannia Sandwich White Bread">
+  <p class="name">Britannia Sandwich White Bread</p>
+  <p class="details"></p>
+  <p class="price">₹38</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+
+</div>
+</div>
+<div class="section">
+<p>
+    <u>Bread</u><br>
+    Bread is one of the most commonly consumed foods around the world and a staple in many diets. It comes in various forms such as white bread, brown bread, whole wheat, and multigrain, each offering different nutritional benefits. Depending on its ingredients and preparation, bread can serve as a good source of carbohydrates, fiber, and certain essential nutrients.<br><br>
+    
+    <u>Nutritional Value of White Bread (per 100g)</u><br>
+    Calories: 265 kcal<br>
+    Protein: 9g<br>
+    Fat: 3.2g<br>
+    Carbohydrates: 49g<br>
+    Fiber: 2.7g<br>
+    Calcium: 130 mg (10% DV)<br>
+    Iron: 3.6 mg (20% DV)<br>
+    Vitamin B1 (Thiamine): 0.2 mg (15% DV)<br>
+    Vitamin B3 (Niacin): 3.5 mg (22% DV)<br><br>
+    
+    <u>Nutritional Value of Whole Wheat Bread (per 100g)</u><br>
+    Calories: 247 kcal<br>
+    Protein: 12g<br>
+    Fat: 3.4g<br>
+    Carbohydrates: 41g<br>
+    Fiber: 7g<br>
+    Calcium: 107 mg (8% DV)<br>
+    Iron: 3.9 mg (22% DV)<br>
+    Vitamin B1 (Thiamine): 0.4 mg (28% DV)<br>
+    Vitamin B3 (Niacin): 4.6 mg (29% DV)<br><br>
+    
+    <u>Frequently Asked Questions</u><br><br>
+    
+    1. <b>Is brown bread healthier than white bread?</b><br>
+    Yes, generally brown or whole wheat bread is considered healthier because it contains more fiber, vitamins, and minerals. White bread, made from refined flour, loses some nutrients during processing but is still a quick energy source.<br><br>
+    
+    2. <b>Can bread be part of a weight-loss diet?</b><br>
+    Yes, bread can be included in a weight-loss plan when eaten in moderation. Choosing whole-grain or multigrain bread is a better option as it provides more fiber, which helps you feel full longer and aids digestion.<br><br>
+    
+    3. <b>How should bread be stored to keep it fresh?</b><br>
+    Store bread in a cool, dry place in an airtight container or bread box to maintain freshness. Avoid refrigerating bread as it can make it stale faster. You can also freeze slices and toast them later when needed.<br><br>
+    
+    4. <b>Is gluten-free bread better for everyone?</b><br>
+    Not necessarily. Gluten-free bread is specifically made for people with gluten intolerance or celiac disease. For those without such conditions, whole wheat or multigrain bread may offer better texture, flavor, and nutrition.<br><br>
+    
+    5. <b>What is the difference between multigrain and whole grain bread?</b><br>
+    Multigrain bread contains multiple types of grains (like oats, barley, and millet), but not all are necessarily whole. Whole grain bread uses entire grains (bran, germ, and endosperm), making it richer in fiber and nutrients.<br><br>
+    
+    6. <b>Can I make bread healthier at home?</b><br>
+    Absolutely! You can bake your own bread using whole wheat flour, oats, or seeds, and control sugar and fat content. Homemade bread can be more nutritious and free from preservatives commonly found in packaged ones.<br><br>
+    
+</p>
+</div>
+</div>
+</div>
+ <footer class="footer">
+    <div class="links">
+      <div class="footer-column">
+   
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+     
+      <div class="footer-column">
+
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Vegetables & Fruits</a></li>
+          <li><a href="#">Dairy & Breakfast</a></li>
+          <li><a href="#">Munchies</a></li>
+          <li><a href="#">Cold Drinks & Juices</a></li>
+          <li><a href="#">Tea, Coffee & Health Drinks</a></li>
+          <li><a href="#">Instant & Frozen Food</a></li>
+<li><a href="#">Pharma & Wellness</a></li>
+ <li><a href="#">Ice Creams & Frozen Desserts</a></li>
+ <li><a href="#">Beauty & Cosmetics</a></li>
+ <li><a href="#">Toys & Games</a></li>
+ <li><a href="#">Sauces & Spreads</a></li>
+<li><a href="#">Electronics & Electricals</a></li>
+        </ul>
+ 
+
+      <div class="footer-column">
+   <h4>Follow Us</h4>
+   
+          <a href="#"><img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook" height="70" width="70"></a>
+
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_of_Twitter.svg/2491px-Logo_of_Twitter.svg.png" alt="Twitter" height="50" width="50"></a>
+
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/2048px-Instagram_logo_2016.svg.png" alt="Instagram" height="50" width="50"></a>
+          <a href="#"><img src="https://static.vecteezy.com/system/resources/previews/018/910/715/non_2x/linkedin-logo-linkedin-symbol-linkedin-icon-free-free-vector.jpg" alt="LinkedIn" height="50" width="50"></a>
+       
+      </div>
+   </div>
+    <div class="copyright">
+      &copy; Minute mart Commerce Private Limited,2024
+    </div>
+    <script>
+ document.querySelectorAll('.product-card').forEach(card => {
+  const addBtn = card.querySelector('.add-btn');
+  
+  addBtn.addEventListener('click', function() {
+    addBtn.style.display = 'none';
+
+    // Create counter UI
+    const counterDiv = document.createElement('div');
+    counterDiv.className = 'counter';
+
+    const minusBtn = document.createElement('button');
+    minusBtn.className = 'minus-btn';
+    minusBtn.textContent = '-';
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'count';
+    countSpan.textContent = '1';
+
+    const plusBtn = document.createElement('button');
+    plusBtn.className = 'plus-btn';
+    plusBtn.textContent = '+';
+
+    counterDiv.appendChild(minusBtn);
+    counterDiv.appendChild(countSpan);
+    counterDiv.appendChild(plusBtn);
+
+    card.appendChild(counterDiv);
+
+    // Product object (no .details, only name and price)
+    const product = {
+      name: card.querySelector('.name').innerText,
+      price: card.querySelector('.price').innerText,
+      quantity: 1,
+      image: card.querySelector('img').src, 
+    };
+    addToCart(product);
+
+    // Handle plus button
+    plusBtn.addEventListener('click', () => {
+      let count = Number(countSpan.textContent) + 1;
+      countSpan.textContent = count;
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let existingProduct = cart.find(p => p.name === product.name);
+      if (existingProduct) {
+        existingProduct.quantity = count;
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+    });
+
+    // Handle minus button
+    minusBtn.addEventListener('click', () => {
+      let count = Number(countSpan.textContent);
+      if (count > 1) {
+        countSpan.textContent = count - 1;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let existingProduct = cart.find(p => p.name === product.name);
+        if (existingProduct) {
+          existingProduct.quantity = count - 1;
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+      } else {
+        // Remove counter and show ADD button again
+        counterDiv.remove();
+        addBtn.style.display = 'inline-block';
+        // Optionally remove product from cart
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let index = cart.findIndex(p => p.name === product.name);
+        if (index !== -1) {
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+      }
+    });
+  });
+});
+
+// Make sure your addToCart function does NOT try to access .details
+function addToCart(product) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let existingProduct = cart.find(p => p.name === product.name);
+  if (existingProduct) {
+    existingProduct.quantity += 1;
+  } else {
+    product.quantity = 1;
+    cart.push(product);
+  }
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+
+// Add to Cart function
+function addToCart(product) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let existingProduct = cart.find(p => p.name === product.name);
+  if (existingProduct) {
+    existingProduct.quantity += 1;
+  } else {
+    product.quantity = 1;
+    cart.push(product);
+  }
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Handle "ADD" button click
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const card = this.closest('.product-card');
+    const name = card.querySelector('.name').textContent;
+    const details = card.querySelector('.details').textContent;
+    const price = card.querySelector('.price').textContent;
+    const image = card.querySelector('img').src;
+    // Add to cart array
+    cart.push({ name, details, price, image });
+    // Save cart to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(name + " added to cart!");
+  });
+});
+    </script>
+
+</body>

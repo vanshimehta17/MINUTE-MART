@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cash on Delivery</title>
+  <style>
+    .container { max-width: 380px; margin: 40px auto; padding: 22px; border-radius: 10px;
+      box-shadow: 0 2px 10px #ffc10733; background: #fff; }
+    label { display: block; margin-top: 12px; }
+    input, button { width: 100%; padding: 9px; margin-top: 7px; border-radius: 4px; border: 1px solid #ddd; }
+    .pay-btn { background: #ffc107; color: #222; font-weight: bold; border: none; margin-top: 18px; }
+    .pay-btn:hover { background: #b28704; color:#fff; }
+    .success { color: #28a745; margin-top: 10px; }
+    .error { color: #c00; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Cash on Delivery</h2>
+    <form id="codForm">
+      <label>Enter Delivery Address</label>
+      <input type="text" id="codAddress" placeholder="Full address" required>
+      <label>Mobile Number</label>
+      <input type="text" id="codMobile" maxlength="10" required>
+      <button type="button" onclick="submitCOD()" class="pay-btn">Confirm Order</button>
+      <div id="codMsg"></div>
+    </form>
+  </div>
+  <script>
+    function submitCOD() {
+      var addr = document.getElementById('codAddress').value;
+      var mob = document.getElementById('codMobile').value;
+      var msg = document.getElementById('codMsg');
+      if(addr.length < 5) {
+        msg.textContent = "Please enter a valid address.";
+        msg.className = "error";
+        return;
+      }
+      if(mob.length !== 10 || isNaN(mob)) {
+        msg.textContent = "Invalid mobile number.";
+        msg.className = "error";
+        return;
+      }
+      msg.textContent = "Order Placed! Pay on delivery.";
+      msg.className = "success";
+      window.location.href = "successful.html";
+    }
+  </script>
+</body>
+</html>

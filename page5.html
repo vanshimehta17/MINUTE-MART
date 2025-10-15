@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Grocery Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f7f7f7;
+      color: #333;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      background-color: #333;
+      padding: 10px;
+      color: white;
+    }
+    nav h1 {
+      color: #4CAF50;
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 16px;
+      transition: background-color 0.3s;
+      margin-left: 20px;
+    }
+    nav a:hover {
+      background-color: #111;
+    }
+   .search-bar {
+    display: flex;
+    align-items: center;
+    width:100%;
+max-width: 800px;
+
+}
+
+.search-bar input[type="text"] {
+    padding: 8px;
+    border:1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+flex-grow: 1;
+}
+
+.search-bar button {
+    float:right;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-left: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.search-bar button:hover {
+    background-color: #45a049;
+}
+    .login, .add-to-cart-nav-btn {
+      padding: 14px 14px;
+      background-color: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-left: 10px;
+      transition: background-color 0.3s;
+    }
+    .login:hover, .add-to-cart-nav-btn:hover {
+      background-color: #45a049;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4caf50;
+    }
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .form-row input, .form-row textarea {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+    .submit-btn {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .submit-btn:hover {
+      background-color: #3e8e41;
+    }
+    .error-message {
+      color: red;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .store-info {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f1f1f1;
+      border-radius: 5px;
+    }
+    .store-info h3 {
+      color: #4caf50;
+      margin-bottom: 10px;
+    }
+    .footer {
+      background-color: #f9f9f9;
+      padding: 20px 40px;
+    }
+    .footer .links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .footer-column {
+      margin-bottom: 20px;
+    }
+    .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-column ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-column ul li {
+      margin-bottom: 5px;
+    }
+    .footer-column ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+    .footer-column ul li a:hover {
+      text-decoration: underline;
+    }
+    .footer .copyright {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* Popup modal */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .popup-content {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+    .popup-content h3 {
+      color: #4caf50;
+    }
+    .popup-content button {
+      margin-top: 15px;
+      padding: 8px 16px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1><img src="C:\Users\Anand mehta\Downloads\MINUTE MART LOGO.jpg.jpg" height="70" width="70"></h1>
+    <a href="page1.html">HOME</a>
+    <a href="page3.html">PRODUCT</a>
+    <a href="page5.html">CONTACT US</a>
+    <form class="search-bar" action="/search" method="GET">
+      <input type="text" name="q" placeholder="Search...">
+      <button type="submit">Search</button>
+    </form>
+    <a href="page2.html" class="login">LOGIN</a>
+    <a href="page4.html" class="add-to-cart-nav-btn">GO TO CART</a>
+  </nav>
+
+  <div class="container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <div class="form-row">
+        <input type="text" id="firstName" placeholder="First Name" required>
+        <input type="text" id="lastName" placeholder="Last Name" required>
+      </div>
+
+      <!-- Email same format as above -->
+      <div class="form-row">
+        <input type="email" id="email" placeholder="Email*" required>
+      </div>
+
+      <div class="form-row">
+        <textarea id="message" placeholder="Your message..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+      <div class="error-message" id="errorMessage"></div>
+    </form>
+
+    <div class="store-info">
+      <h3>Store Information</h3>
+      <p><strong>Address:</strong> 123 Grocery Lane, Freshville, FL 45678</p>
+      <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+      <p><strong>Email:</strong> support@grocerystore.com</p>
+      <p><strong>Working Hours:</strong> Mon-Sat: 9:00 AM - 8:00 PM | Sun: 10:00 AM - 6:00 PM</p>
+    </div>
+  </div>
+
+  <div class="footer-column">
+    <h4>Follow Us</h4>
+    <a href="#"><img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook" height="70" width="70"></a>
+    <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" alt="Twitter" height="50" width="50"></a>
+    <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" height="50" width="50"></a>
+    <a href="#"><img src="https://static.vecteezy.com/system/resources/previews/018/910/715/non_2x/linkedin-logo-linkedin-symbol-linkedin-icon-free-free-vector.jpg" alt="LinkedIn" height="50" width="50"></a>
+  </div>
+
+  <div class="copyright">
+    &copy; Minute Mart Commerce Private Limited, 2024
+  </div>
+
+  <!-- Popup modal -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Thank you for contacting us!</h3>
+      <p>Your information has been saved.</p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const errorMessage = document.getElementById('errorMessage');
+
+    if (!firstName || !lastName || !email || !message) {
+      errorMessage.textContent = "Please fill out all fields.";
+      return;
+    }
+    if (!validateEmail(email)) {
+      errorMessage.textContent = "Please enter a valid email address.";
+      return;
+    }
+
+    errorMessage.textContent = "";
+
+    const contactData = { firstName, lastName, email, message, timestamp: new Date().toLocaleString() };
+
+    let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+    contacts.push(contactData);
+    localStorage.setItem("contacts", JSON.stringify(contacts));
+
+    // Show popup instead of alert
+    document.getElementById('popup').style.display = 'flex';
+
+    document.getElementById('contactForm').reset();
+  });
+
+  function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
+ 

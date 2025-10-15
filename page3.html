@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>CSS Template</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+display: flex;
+align-items: center;
+background-color: #333;
+padding: 10px;
+color: white;
+}
+nav h1 {
+color: #4CAF50;
+margin: 0;
+font-size: 24px;
+font-weight: bold;
+}
+nav a {
+color: white;
+text-decoration: none;
+padding: 14px 16px;
+transition: background-color 0.3s;
+margin-left: 20px;
+}
+nav a:hover {
+background-color: #111;
+}
+
+.sidenav {
+  height: 100%;
+  width:20%;
+  z-index: 1;
+  top: 70px;
+  left: 0;
+  background-color: white;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-top: 20px;
+  padding-bottom: 200px;
+}
+
+.sidenav a {
+  color: black;
+  padding: 16px;
+  text-decoration: none;
+  display: block;
+  display: flex;
+  align-items: center;
+}
+
+.sidenav a img {
+ margin-right: 10px;
+}
+
+.sidenav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.content {
+  padding-left: 20px;
+  padding-bottom:96px;
+}
+
+.square {
+  height: 100px;
+  width: 100px;
+  background-color: #333;
+  font-size: 20px;
+  text-align: center;
+  color: #4CAF50;
+  text-align: left;
+   text-decoration: none;
+   
+}
+
+.contain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ padding: 5px;
+  background-color: rgb(255, 255, 255);
+  margin-left:220px;
+  text-decoration: none;
+font-size: 20px;
+}
+.contain:hover {
+background-color: rgb(255, 255, 255);
+ }
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+li {
+  margin: 0 10px;
+}
+
+li a {
+  display: block;
+  color: #000000;
+  text-align: center;
+  padding: 14px 16px;
+}
+
+li a:hover {
+  background-color: rgb(142, 242, 79);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width:120%;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  position: fixed;
+  padding: 1px;
+  text-align: center;
+  background-color: #fff;
+  position: relative;
+  max-height: 300px;
+  overflow-y: auto;
+  width:100%;
+}
+
+.product-card img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  font-size: 1em;
+  margin: 10px 0;
+}
+
+.product-card p {
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.product-card button {
+background-color: #4CAF50; /* Green */
+color: white;
+padding: 10px 20px;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+font-size: 14px;
+display: block;
+margin: 10px auto;
+transition: background-color 0.3s ease;
+}
+
+
+
+.info {
+float: left;
+margin-right: 20px;
+ }
+.info h2 {
+
+ margin: 0;
+ font-size: 28px;
+ font-weight: bold;
+ }
+ .info p {
+ margin: 0;
+ font-size: 20px;
+ }
+.dropbtn {
+  background-color: white;
+  color: black;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: white;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover .dropbtn {
+  background-color: white;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width:100%;
+max-width: 800px;
+
+}
+
+.search-bar input[type="text"] {
+    padding: 8px;
+    border:1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+flex-grow: 1;
+}
+
+.search-bar button {
+    float:right;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-left: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.search-bar button:hover {
+    background-color: #45a049;
+}
+.header {
+display: flex;
+ justify-content:
+ space-between;
+ align-items: center;
+ padding: 20px; }
+ 
+.add-btn {
+background-color: #4CAF50; /* Green */
+color: white;
+padding: 10px 20px;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+font-size: 14px;
+display: block;
+margin: 10px auto;
+transition: background-color 0.3s ease;
+}
+.add-btn:hover {
+background-color: #45a049;
+}
+.add-to-cart-nav-btn{
+padding: 14px 14px;
+background-color: #4CAF50;
+color: white;
+text-decoration: none;
+border-radius: 4px;
+margin-left: 10px;
+transition: background-color 0.3s;
+}
+.button {
+  display: inline-block;
+  padding: 15px 25px;
+  font-size: 24px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  color:black;
+  background-color:white;
+  border: none;
+  border-radius: 15px;
+}
+
+.button:active {
+  background-color: white;
+  box-shadow: 0 5px #666;
+  transform: translateY(4px);
+}
+.section { margin: 20px;
+ padding: 20px;
+background-color: #f8f8f8;
+ border-radius: 8px;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+.section h2 { font-size: 24px; margin-bottom: 10px; } .section p { line-height: 1.6; margin-bottom: 20px; }
+
+.tainer{
+display: flex;
+
+}
+.section{
+width:100%;
+}
+.footer {
+      background-color: #f9f9f9;
+      padding: 20px 40px;
+    }
+
+    .footer .links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .footer-column {
+      margin-bottom: 20px;
+    }
+.footer-row {
+      margin-bottom: 20px;
+    }
+
+   .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-column ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-column ul li {
+      margin-bottom: 5px;
+    }
+    .footer-column ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+    .footer-column ul li a:hover {
+      text-decoration: underline;
+    }
+    .footer .social-icons {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    .footer .social-icons a img {
+      width: 30px;
+      height: 30px;
+    }
+    .footer .copyright {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #777;
+    }
+div.mycontainer {
+  width:100%;
+  overflow:auto;
+}
+div.mycontainer div {
+  width:50%;  
+  float:left;
+}
+
+ .add-btn, .plus-btn, .minus-btn {
+  background: linear-gradient(90deg, #43ea69 0%, #28a745 100%);
+  color: white;
+  border: none;
+  padding: 12px 0;
+  width: 98%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 8px;
+  user-select: none;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 9px rgba(44, 62, 80, 0.1);
+}
+
+.plus-btn, .minus-btn {
+  width: 46px;
+  font-size: 22px;
+  margin: 0 8px;
+  padding: 6px 0;
+  min-width: 46px;
+  border-radius: 50px;
+}
+
+.add-btn:hover, .plus-btn:hover, .minus-btn:hover {
+  background: linear-gradient(90deg, #28a745 0%, #43ea69 100%);
+  box-shadow: 0 4px 13px rgba(44, 62, 80, 0.18);
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.count {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 32px;
+  text-align: center;
+  color: #222;
+  margin: 0 6px;
+}
+
+
+</style>
+</head>
+<body>
+<nav>
+<h1><img src="C:\Users\Anand mehta\Downloads\MINUTE MART LOGO.jpg.jpg" height="70" width="70"></h1><br>
+<a href="page1.html">HOME</a>
+<a href="page3.html">PRODUCT</a>
+<a href="page5.html">CONTACT US </a>
+<form class="search-bar" action="/search" method="GET">
+<input type="text" name="q" placeholder="Search...">
+<button type="submit">Search</button>
+</form>
+<a class="login" href="page2.html" class="login button">LOGIN</a>
+<a <button class="add-to-cart-nav-btn"href="page4.html">GO TO CART</button> </a>
+</nav>
+
+ 
+<nav class="contain"><marquee>
+<ul>
+<li><a href="fruits.html">Vegetables &Fruits</a></li>
+<li><a href="milk.html">Dairy</a></li>
+<li><a>Munches</a></li>
+<li><a>Cold drinks & Juices</a></li>
+<li><a>Instant & Frozen Food</a></li>
+<li><a>Tea,Coffee & Health Drinks</a></li>
+<li><a>Bakery & Biscuits</a></li>
+<li><a>More</a></li>
+
+</ul>
+</marquee>
+</nav>
+
+<div class="tainer">
+<div class="sidenav">
+<a href="page3.html"><img src="https://5.imimg.com/data5/BF/CJ/MY-11123849/200-gram-plain-tofu-28soya-paneer-29-500x500.jpg" height="60" width="60"><b>Paneer & Tofu</a>
+
+<a href="cereal.html"><img src="https://images.kglobalservices.com/www.kelloggs.in/en_in/product/product_6788880/prod_img-940092_in_08901499009715_2202030323_p_1.png" height="60" width="60">Muesli & Granola</a>
+
+<a href="oats.html"><img src="https://m.media-amazon.com/images/I/71ER8evNUML.jpg" height="60" width="60">Oats</a>
+
+<a href="yogurt.html"><img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=360/app/images/products/sliding_image/329549a.jpg?ts=1690805806" height="60" width="60">Curd & Yogurt</a>
+
+ <a href="milk.html"><img src="https://w7.pngwing.com/pngs/998/299/png-transparent-milk-bag-buttermilk-amul-toned-milk-milk-cream-textile-material-thumbnail.png" height="60" width="60">Milk</a>
+
+ <a href="bread.html"><img src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA3L3JtNjcxLWVsZW1lbnQtMDQ1LnBuZw.png" height="60" width="60">Bread & Pav</a>
+
+ <a href="fruits.html"><img src="https://media.licdn.com/dms/image/v2/C4D12AQG-9JxiM3MyRg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1547522370684?e=2147483647&v=beta&t=2FPsxYzdNyKMxZqY9EZBdBCqlh9Bfp3vm8jq3XxNSuw" height="60" width="60">Vegetables and Fruits</a>
+ 
+
+</div>
+
+<div class="content">
+ <div class="product-grid">
+               
+ <div class="product-card">
+  <img src="https://www.jiomart.com//images/product/240x240/491297307/id-natural-paneer-200-g-pouch-product-images-o491297307-p590032768-0-202203170620.jpg">
+  <p class="name">iD Soft and Creamy Paneer</p>
+  <p class="details">200 g</p>
+  <p class="price">₹130</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://www.jiomart.com/images/product/original/490001435/amul-malai-diced-paneer-200-g-pack-product-images-o490001435-p590041247-0-202206061832.jpg?im=Resize=(1000,1000)">
+  <p class="name">Amul Malai Paneer</p>
+  <p class="details">200 g</p>
+  <p class="price">₹95</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://www.bigbasket.com/media/uploads/p/xl/40024802_5-diet-tofu-diet-tofu-soya-made-from-soya-milk-rich-in-protein.jpg">
+  <p class="name">Diet Tofu Soya Tofu</p>
+  <p class="details">200 g</p>
+  <p class="price">₹46</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsXRC-2OybkDAm1OTjYzbWAX7QylIXvpXgJysmmaFCx246XfTjgSga77JZXKWfpuIGTFY&usqp=CAU">
+  <p class="name">Gowardhan Paneer</p>
+  <p class="details">200 g</p>
+  <p class="price">₹95</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxm7yKS2mIr4-3Td6I1Dr6LEATU0B4UqT7dQ&s">
+  <p class="name">Milky Mist Paneer</p>
+  <p class="details">200 g</p>
+  <p class="price">₹130</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://www.jiomart.com/images/product/original/491299107/maahi-classic-block-paneer-200-g-product-images-o491299107-p606527408-0-202312050841.jpg?im=Resize=(420,420)">
+  <p class="name">Maahi Classic Block Paneer</p>
+  <p class="details">200 g</p>
+  <p class="price">₹88</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTBidygcOcBNar24LzMpwNfJOBu56DKCqBeZKzEHKiuOqqrAaBxRzp8_wUSd5Gf_a7awTaS3A0YHv5AO5BC8ejxPbBNF1JY1WZC34iNADg5rnayuF0rEiTw&usqp=CAE">
+  <p class="name">Paneer Masala Tofu</p>
+  <p class="details">200 g</p>
+  <p class="price">₹130</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRqBG8QPejV34o0A2mQv24g7jDZBclr7fhIBSgCvxdtLgEL2BsIdwumDnoQOdgYrdruTHn5Ss04mkwvMAjB705uOm4psZay84eNAtX2-Mi7galjGZ2Ejd2_OA&usqp=CAE">
+  <p class="name">Hello Tempayy Peppery</p>
+  <p class="details">200 g</p>
+  <p class="price">₹95</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRD5BggPwlRdLtrkdnT9J1X-u5z0KMHmYqUxaGvw4ufWNShQwCXj-U-r8o0RvKmgfLeyrn6dmYaU8XfE08QNSXF0nRbF5kU6FENWpGZgtCya_qyFkmwoDayyik&usqp=CAE">
+  <p class="name">Hello Tempayy Spiced</p>
+  <p class="details">200 g</p>
+  <p class="price">₹46</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://www.bbassets.com/media/uploads/p/l/40323301_3-hello-tempayy-tandoori-tempayy-thins-heat-eat.jpg">
+  <p class="name">Hello Tempayy Tandoori</p>
+  <p class="details">200 g</p>
+  <p class="price">₹140</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://m.media-amazon.com/images/I/6179stqQU8L._UF1000,1000_QL80_.jpg">
+  <p class="name">Hello Tempayy Simply</p>
+  <p class="details">200 g</p>
+  <p class="price">₹95</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+<div class="product-card">
+  <img src="https://m.media-amazon.com/images/I/41bi%2BnRBFpL.AC_SY350_QL15.jpg">
+  <p class="name">Hello Tempayy Spicy Peri Peri</p>
+  <p class="details">200 g</p>
+  <p class="price">₹48</p>
+  <button class="add-btn green-btn">ADD</button>
+</div>
+
+</div>
+</div>
+</div>
+<div class="section">
+<p>
+<u>Paneer and Tofu</u><br>
+The two of the most known sources of proteins to vegetarians are paneer and tofu which are different in their ways. Despite their similar appearance, texture, and use in various dishes, they can be said to differ from each other by origin as well as composition. We would like to take a closer look at both paneer and tofu including their classifications, food values, and recipe flexibility.<br><br>
+
+<u>Nutritional Value of Paneer (per 100g)</u><br>
+Calories: 265 kcal<br>
+
+Protein: 18g<br>
+
+Fat: 21g<br>
+
+Carbohydrates: 3.4 g<br>
+
+Calcium: 452 mg (36% DV)<br>
+
+Iron: 0.1 mg (1% DV)<br>
+
+Vitamin A: 300 IU (6% DV)<br>
+
+Vitamin C: 0 mg (0% DV)<br>
+<br>
+
+<u>Nutritional Value of Tofu (per 100g):</u><br>
+Calories: 76 kcal<br>
+
+Protein: 8g<br>
+
+Fat: 4g<br>
+
+Carbohydrates: 2 g<br>
+
+Calcium: 350 mg (27% DV)<br>
+
+Iron: 1.5 mg (8% DV)<br>
+
+Vitamin A: 120 IU (2% DV)<br>
+
+Vitamin C: 0 mg (0% DV)<br><br>
+
+Frequently Asked Questions<br><br>
+1.Can lactose intolerant persons take paneer?<br>
+
+Paneer is a dairy product and it has lactose, a type of sugar present in milk. Some lactose-intolerant individuals may be able to eat small amounts of paneer but others might feel discomfort. Nonetheless, fermented or aged dairy products like hard cheese usually have less lactose and are better tolerated.
+<br>
+<br>
+
+2.Is tofu a complete protein source?<br>
+
+Yes, tofu is recognized as a complete protein source for containing all the nine essential amino acids that the body cannot produce by itself. This makes tofu an ideal protein choice for vegetarians and vegans since it provides the building blocks required for the growth and repair of muscles.
+<br>
+<br>
+3.Can you freeze the paneer for use at a later time?<br>
+
+Yes, you can save some paneer by freezing it. It’s advisable to cut them into cubes or slices then wrap them tightly with plastic wrap or aluminum foil before placing them into an air-tight container or freezer bag. You can keep frozen paneer for up to three months. However, when thawed it becomes slightly crumbly so recommend its use in cooked dishes rather than eaten raw.<br><br>
+
+
+4.What is the difference between silken tofu and firm tofu?<br>
+
+
+Silken tofu has a softer texture compared to firm tofu which holds its shape well because it is denser. Silken tofu is typically used in recipes where creamy consistency is desired such as soups, sauces, and desserts while firm tofu matches stir-frying, grilling, or baking that will keep its shape intact while absorbing flavors.<br><br>
+
+
+5.Do you have any concerns about consuming soy-based tofu?<br>
+
+Though made from soybeans that contain phytoestrogens; current studies indicate that moderate consumption of soy products including tofu are generally safe for most people and even provide health benefits. Nevertheless, if one has thyroid problems or certain hormone-sensitive conditions involving their healthcare providers before taking large amounts of soy products would be ideal.<br>
+</p>
+</div>
+ <footer class="footer">
+    <div class="links">
+      <div class="footer-column">
+   
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+     
+      <div class="footer-column">
+
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Vegetables & Fruits</a></li>
+          <li><a href="#">Dairy & Breakfast</a></li>
+          <li><a href="#">Munchies</a></li>
+          <li><a href="#">Cold Drinks & Juices</a></li>
+          <li><a href="#">Tea, Coffee & Health Drinks</a></li>
+          <li><a href="#">Instant & Frozen Food</a></li>
+<li><a href="#">Pharma & Wellness</a></li>
+ <li><a href="#">Ice Creams & Frozen Desserts</a></li>
+ <li><a href="#">Beauty & Cosmetics</a></li>
+ <li><a href="#">Toys & Games</a></li>
+ <li><a href="#">Sauces & Spreads</a></li>
+<li><a href="#">Electronics & Electricals</a></li>
+        </ul>
+ 
+
+      <div class="footer-column">
+   <h4>Follow Us</h4>
+   
+          <a href="#"><img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook" height="70" width="70"></a>
+
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_of_Twitter.svg/2491px-Logo_of_Twitter.svg.png" alt="Twitter" height="50" width="50"></a>
+
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/2048px-Instagram_logo_2016.svg.png" alt="Instagram" height="50" width="50"></a>
+          <a href="#"><img src="https://static.vecteezy.com/system/resources/previews/018/910/715/non_2x/linkedin-logo-linkedin-symbol-linkedin-icon-free-free-vector.jpg" alt="LinkedIn" height="50" width="50"></a>
+       
+      </div>
+   </div>
+    <div class="copyright">
+      &copy; Minute mart Commerce Private Limited,2024
+    </div>
+    <script>
+      // Add to Cart function
+document.querySelectorAll('.product-card').forEach(card => {
+  const addBtn = card.querySelector('.add-btn');
+  
+  addBtn.addEventListener('click', function() {
+    addBtn.style.display = 'none';
+
+    const counterDiv = document.createElement('div');
+    counterDiv.className = 'counter';
+
+    const minusBtn = document.createElement('button');
+    minusBtn.className = 'minus-btn';
+    minusBtn.textContent = '-';
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'count';
+    countSpan.textContent = '1';
+
+    const plusBtn = document.createElement('button');
+    plusBtn.className = 'plus-btn';
+    plusBtn.textContent = '+';
+
+    counterDiv.appendChild(minusBtn);
+    counterDiv.appendChild(countSpan);
+    counterDiv.appendChild(plusBtn);
+
+    card.appendChild(counterDiv);
+
+    // Add product to cart when ADD is clicked
+    const product = {
+      name: card.querySelector('.name').innerText,
+      details: card.querySelector('.details').innerText,
+      price: card.querySelector('.price').innerText,
+      quantity: 1
+    };
+    addToCart(product);
+
+    // Handle plus button
+    plusBtn.addEventListener('click', () => {
+      let count = Number(countSpan.textContent) + 1;
+      countSpan.textContent = count;
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let existingProduct = cart.find(p => p.name === product.name);
+      if (existingProduct) {
+        existingProduct.quantity = count;
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+    });
+
+    // Handle minus button
+    minusBtn.addEventListener('click', () => {
+      let count = Number(countSpan.textContent);
+      if (count > 1) {
+        countSpan.textContent = count - 1;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let existingProduct = cart.find(p => p.name === product.name);
+        if (existingProduct) {
+          existingProduct.quantity = count - 1;
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+      } else {
+        // Remove counter and show ADD button again
+        counterDiv.remove();
+        addBtn.style.display = 'inline-block';
+        // Optionally remove product from cart
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let index = cart.findIndex(p => p.name === product.name);
+        if (index !== -1) {
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+      }
+    });
+
+  });
+});
+
+// Add to Cart function
+function addToCart(product) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let existingProduct = cart.find(p => p.name === product.name);
+  if (existingProduct) {
+    existingProduct.quantity += 1;
+  } else {
+    product.quantity = 1;
+    cart.push(product);
+  }
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Handle "ADD" button click
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const card = this.closest('.product-card');
+    const name = card.querySelector('.name').textContent;
+    const details = card.querySelector('.details').textContent;
+    const price = card.querySelector('.price').textContent;
+    const image = card.querySelector('img').src;
+    // Add to cart array
+    cart.push({ name, details, price, image });
+    // Save cart to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(name + " added to cart!");
+  });
+});
+//search filter 
+
+  // 🔍 Live Search Functionality
+  const searchInput = document.querySelector('.search-bar input[type="text"]');
+  const productCards = document.querySelectorAll('.product-card');
+
+  searchInput.addEventListener('keyup', function() {
+    const query = this.value.toLowerCase().trim();
+
+    productCards.forEach(card => {
+      const productName = card.querySelector('.name').textContent.toLowerCase();
+
+      // Show the card if it matches the search
+      if (productName.includes(query)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+
+
+    </script>
+
+</body>
+</html>

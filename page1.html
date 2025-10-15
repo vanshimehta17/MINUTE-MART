@@ -1,0 +1,821 @@
+<html>
+<body>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: #f4f4f4;
+}
+nav {
+display: flex;
+align-items: center;
+background-color: #333;
+padding: 10px;
+color: white;
+}
+nav h1 {
+color: #4CAF50;
+margin: 0;
+font-size: 24px;
+font-weight: bold;
+}
+nav a {
+color: white;
+text-decoration: none;
+padding: 14px 16px;
+transition: background-color 0.3s;
+margin-left: 20px;
+}
+nav a:hover {
+background-color: #111;
+}
+.search-bar {
+    display: flex;
+    align-items: center;
+    width:100%;
+max-width: 800px;
+
+}
+
+.search-bar input[type="text"] {
+    padding: 8px;
+    border:1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+flex-grow: 1;
+}
+
+.search-bar button {
+    float:right;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-left: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.search-bar button:hover {
+    background-color: #45a049;
+}
+.login {
+padding: 14px 14px;
+background-color: #4CAF50;
+color: white;
+text-decoration: none;
+border-radius: 4px;
+margin-left: 10px;
+transition: background-color 0.3s;
+}
+.login:hover {
+background-color: #45a049;
+}
+.add-to-cart-nav-btn{
+padding: 14px 14px;
+background-color: #4CAF50;
+color: white;
+text-decoration: none;
+border-radius: 4px;
+margin-left: 10px;
+transition: background-color 0.3s;
+}
+h2 {
+font-size: 2em;
+color: #333;
+text-align: left;
+margin-top: 20px;
+padding: 0px;
+margin-bottom: 0;
+}
+p {
+font-size: 1.5em;
+color: #333;
+text-align: left;
+padding: 0px;
+margin-top: 0;
+}
+
+.add-btn {
+background-color: #4CAF50; /* Green */
+color: white;
+padding: 10px 20px;
+border: none;
+cursor: pointer;
+border-radius: 5px;
+font-size: 14px;
+display: block;
+margin: 10px auto;
+transition: background-color 0.3s ease;
+}
+.add-btn:hover {
+background-color: #45a049;
+}
+.add-to-cart-nav-btn{
+padding: 14px 14px;
+background-color: #4CAF50;
+color: white;
+text-decoration: none;
+border-radius: 4px;
+margin-left: 10px;
+transition: background-color 0.3s;
+}
+.square {
+  height: 210px;
+  width: 800px;
+  background-color:#8efe5e;
+font-size:30px;
+padding-left:20px;
+padding-right:0px;
+padding-top:20px;
+padding-bottom :2s0px;
+padding: 10px;
+border-radius: 15px;
+
+}
+.button {
+    
+  display: inline-block;
+  padding: 25px 25px;
+  font-size: 24px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  color:black;
+  background-color:white;
+  border: none;
+  border-radius: 15px;
+}
+
+
+.button:active {
+  background-color: white;
+  box-shadow: 0 5px #666;
+  transform: translateY(4px);
+}
+.img{height: 310px;
+  width: 350px;
+}
+.shape {
+  height: 210px;
+  width: 900px;
+ font-size:25px;
+ padding-left:20px;
+ padding-right:0px;
+ padding-top:10px;
+ padding-bottom :10px;
+ border-radius: 15px;
+ }
+.picture{
+  float:right;
+  
+}
+ .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+        .category-item {
+            text-align: center;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: box-shadow 0.3s ease;
+           
+        }
+        .category-item:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .category-item img {
+            max-width: 80%;
+            height: auto;
+            margin-bottom: 8px;
+        }
+ .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .h2 {
+      color: #333;
+      margin-bottom: 20px;
+    font-size:20px;
+    }
+
+  .product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  padding: 15px 0;
+}
+.product-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 32px;           /* Space between cards */
+  overflow-x: auto;    /* Enables horizontal scroll if too many cards */
+  padding: 15px 0 20px 20px;
+}
+ .product-card {
+  display: flex;
+   flex: 0 0 250px; 
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 380px;
+  max-width: 250px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(44, 62, 80, 0.07);
+  padding: 22px 15px 18px 15px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  margin: auto;
+}
+
+.product-card:hover {
+  transform: translateY(-4px) scale(1.035);
+  box-shadow: 0 8px 28px rgba(44, 62, 80, 0.14);
+}
+
+.product-card img {
+  max-height: 125px;
+  margin-bottom: 18px;
+  transition: transform 0.2s;
+}
+.product-card:hover img {
+  transform: scale(1.07);
+}
+
+.product-card .name {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+  word-break: break-word;
+  min-height: 41px;
+  max-width: 210px;
+  color: #233;
+}
+
+.product-card .details {
+  text-align: center;
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.product-card .price {
+  text-align: center;
+  font-size: 1.24rem;
+  font-weight: bold;
+  color: #28a745;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.product-card .add-btn,
+.product-card .counter {
+  margin-top: auto;
+  margin-bottom: 0;
+  align-self: center;
+  width: 100%;
+}
+
+   .footer {
+background-color: #f9f9f9;
+padding: 20px 40px;
+}
+.footer .links {
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+}
+.footer-column {
+margin-bottom: 20px;
+}
+.footer-row {
+margin-bottom: 20px;
+}
+.footer-column h4 {
+font-size: 16px;
+margin-bottom: 10px;
+}
+.footer-column ul {
+list-style-type: none;
+padding: 0;
+margin: 0;
+}
+.footer-column ul li {
+margin-bottom: 5px;
+}
+.footer-column ul li a {
+text-decoration: none;
+color: #333;
+font-size: 14px;
+}
+.footer-column ul li a:hover {
+text-decoration: underline;
+}
+.footer .copyright {
+margin-top: 20px;
+
+font-size: 12px;
+color: #777;
+}
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+  gap: 10px;
+}
+
+.add-btn, .plus-btn, .minus-btn {
+  background: linear-gradient(90deg, #43ea69 0%, #28a745 100%);
+  color: white;
+  border: none;
+  padding: 12px 0;
+  width: 98%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 8px;
+  user-select: none;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 9px rgba(44, 62, 80, 0.1);
+}
+
+.plus-btn, .minus-btn {
+  width: 46px;
+  font-size: 22px;
+  margin: 0 8px;
+  padding: 6px 0;
+  min-width: 46px;
+  border-radius: 50px;
+}
+
+.add-btn:hover, .plus-btn:hover, .minus-btn:hover {
+  background: linear-gradient(90deg, #28a745 0%, #43ea69 100%);
+  box-shadow: 0 4px 13px rgba(44, 62, 80, 0.18);
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.count {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 32px;
+  text-align: center;
+  color: #222;
+  margin: 0 6px;
+}
+
+a{
+  text-decoration: none;
+}
+
+
+
+</style>
+<body>
+<nav>
+<h1><img src="C:\Users\Anand mehta\Downloads\MINUTE MART LOGO.jpg.jpg" height="70" width="70"></h1><br>
+<a href="page1.html">HOME</a>
+<a href="page3.html">PRODUCT</a>
+<a href="page5.html">CONTACT US </a>
+<form class="search-bar" action="/search" method="GET">
+<input type="text" name="q" placeholder="Search...">
+<button type="submit">Search</button>
+</form>
+<a class="login" href="page2.html" class="login button">LOGIN</a>
+<a href="page4.html" class="add-to-cart-nav-btn">GO TO CART</a>
+</nav>
+<!-- Updated location section -->
+<h2><b>Arriving in 9 minutes</b></h2>
+<p id="user-location">📍 Detecting your location...</p>
+
+<table div class="square">
+<tr>
+<td>
+<p>Something Sweet?<br>
+We have got you covered!<br><br><br>
+<button class="button">Shop Now </button></p>
+</td>
+<td><img class="img" src="https://png.pngtree.com/png-clipart/20240726/original/pngtree-mithai-food-or-imarti-indian-sweets-png-image_15638831.png"></img>
+</tr>
+</table>
+<br><br><br>
+<table>
+<tr>
+<td class="shape" bgcolor="#89c7f7"><img class="picture"src="https://assets.pharmeasy.in/web-assets/dist/58e714e3.png" height="250" width="250"><b>Pharmacy at your DOORSTEP!</b><br><br>Cough syrups,pain relief <br>sprays & more
+<br><br><button class="button">Order Now </button></td>
+
+<td class="shape" bgcolor="wheat"><img class="picture" src="C:\Users\Anand mehta\Downloads\page 1 image.png"height="250" width="250" bgcolor="wheat"><b>No time for diaper run?</b><br><br>Get baby care essentials <br>in minutes<br><br>
+<button class="button">Order Now </button></td>
+
+<td class="shape"BGCOLOR="yellow"><img class="picture"src="https://static.vecteezy.com/system/resources/thumbnails/037/749/711/small/ai-generated-dog-and-cat-on-transparent-background-free-png.png"height="250" width="250"><b>Pet Care supplies in minute</b>s<br><br></b>Food,Treats,<br>toys and more<br><br><button class="button">Order Now </button></td>
+</tr>
+</table>
+<div class="categories">
+<div class="category-item">
+            <img src="https://png.pngtree.com/png-clipart/20240319/original/pngtree-fresh-food-milk-with-bread-png-image_14625033.png">
+            <p> <a  style="font-size:20px" href="milk.html">Dairy & Bread</a></p>
+        </div>
+        <div class="category-item">
+            <img src="https://content.dhhs.vic.gov.au/sites/default/files/fruit-and-veg_1050x600.jpg">
+          <p> <a  style="font-size:20px" href="fruits.html">Fruits & Vegetables</a> </p>
+        </div>
+      <div class="category-item">
+            <img src="https://banner2.cleanpng.com/20190608/frh/kisspng-fizzy-drinks-sprite-juice-the-coca-cola-company-1713888422854.webp">
+            <p style="font-size:20px">Cold drinks & Juices</p>
+        </div>
+ <div class="category-item">
+            <img src="https://images-cdn.ubuy.co.in/633be954023276547c6a2ce3-kurkure-and-lay-x27-s-hangout-pack.jpg">
+            <p style="font-size:20px">Snacks & Munchies</p>
+        </div>
+ <div class="category-item">
+            <img src="https://www.mtrfoods.com/mtr_admin/data_content/products_category/background_img/3-mins-bf-packshot-1.png">
+            <p style="font-size:20px">Breakfast & Instant food</p>
+        </div>
+<div class="category-item">
+            <img src="https://floristchennai.com/cdn/shop/products/diary-milk-chocolates-tray.jpg?v=1680854267">
+            <p style="font-size:20px">Sweet Tooth</p>
+        </div>
+<div class="category-item">
+            <img src="https://content.jdmagicbox.com/rep/b2b/multigrain-biscuit/multigrain-biscuit-6.jpg?impolicy=queryparam&im=Resize=(360,360),aspect=fit">
+            <p style="font-size:20px">Bakery & Biscuits</p>
+        </div>
+<div class="category-item">
+            <img src="https://gpcdn.ams3.cdn.digitaloceanspaces.com/deals/bigbazaar%20(1).jpg">
+            <p style="font-size:20px">Tea & Coffee</p>
+        </div>
+<div class="category-item">
+            <img src="https://img.clevup.in/343357/cat/1705104011136_349035_cat.jpg?width=384&format=webp">
+            <p style="font-size:20px">Atta,Rice & Dal</p>
+        </div>
+<div class="category-item">
+            <img src="https://badshahmasala.com/wp-content/uploads/2021/07/Front-1.jpg">
+            <p style="font-size:20px">Masalas</p>
+        </div>
+<div class="category-item">
+            <img src="https://w7.pngwing.com/pngs/729/565/png-transparent-sunflower-oil-vegetable-oil-cooking-oil-bottle-three-bottles-of-sunflower-oil-kitchen-food-label-thumbnail.png">
+            <p style="font-size:20px">Refined Oil</p>
+        </div>
+<div class="category-item">
+            <img src="https://www.jainsuperbazar.in/pub/media/catalog/category/spreads-sauces-ketchup-20200603.png">
+            <p style="font-size:20px">Sauces & Spreads</p>
+        </div>
+<div class="category-item">
+            <img src="https://m.media-amazon.com/images/I/81LDBWy-s0L._AC_UF1000,1000_QL80_.jpg">
+            <p style="font-size:20px">Organic Products</p>
+        </div>
+<div class="category-item">
+            <img src="https://www.amritsarflowershop.com/productimages/CSCSUUN451_big.jpg">
+            <p style="font-size:20px">Baby Care & Essentials</p>
+        </div>
+<div class="category-item">
+            <img src="https://www.servocarelifesciences.in/wp-content/uploads/2020/03/medicine-all.jpg">
+            <p style="font-size:20px">Pharma & Wellness</p>
+        </div>
+<div class="category-item">
+            <img src="https://ciigreenpro.com/uploads/products/1706972189Mixed1-copy.jpg?v=20201209">
+            <p style="font-size:20px">Cleaning essentials</p>
+        </div>
+<div class="category-item">
+            <img src="https://5.imimg.com/data5/ANDROID/Default/2022/7/CE/EA/PH/131596243/product-jpeg-500x500.jpg">
+            <p style="font-size:20px">Home & Office</p>
+        </div>
+<div class="category-item">
+            <img src="https://w7.pngwing.com/pngs/750/206/png-transparent-personal-care-lotion-hygiene-cosmetics-feminine-sanitary-supplies-soap-miscellaneous-food-cleaning-thumbnail.png">
+            <p style="font-size:20px">Personal care</p>
+        </div>
+<div class="category-item">
+            <img src="https://storage.googleapis.com/amcor-product-database.appspot.com/productImagesNew/FNA019-main-1-PetProducts.png">
+            <p style="font-size:20px">Pet care</p>
+        </div>
+<div class="category-item">
+            <img src="https://rukminim2.flixcart.com/image/750/900/jybvafk0/role-play-toy/f/b/s/doctor-plastic-playset-kit-branded-original-imafga7ga9kfdrx2.jpeg?q=20&crop=false">
+            <p style="font-size:20px">Toys & Games</p>
+        </div>
+<div class="category-item">
+            <img src="https://i.pinimg.com/736x/a3/bb/56/a3bb5608a85de2b0d3a5229322ae830f.jpg">
+            <p style="font-size:20px">Beauty products </p>
+        </div>
+<div class="category-item">
+            <img src="https://www.smyle.co.in/wp-content/uploads/2021/04/Smyle-Minto-Fresh_All-Varients-Pack-of-3-4-04.jpg">
+            <p style="font-size:20px">Mouth Freshner</p>
+        </div>
+</div>
+  <div class="container">
+    <h3 class="h2">Our Bestsellers</h3>
+    <div class="product-grid">
+     <div class="product-row">
+      <div class="product-card">
+        <img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=900/app/assets/products/sliding_images/jpeg/5ee4441d-9109-48fa-9343-f5ce82b905a6.jpg?ts=1706182143" alt="Amul Taaza Toned Fresh Milk">
+         <p class="name">Amul Taaza Toned Fresh Milk</p>
+        <p class="details">1 Ltr</p>
+        <p class="price">₹56</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTesFk8p_Vp0ehT0N0J_zNV94wgdPzPCJOagA&s">
+         <p class="name">Amul Masti Curd</p>
+        <p class="details">200 g</p>
+        <p class="price">₹23</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+       <div class="product-card">
+        <img src="https://www.bigbasket.com/media/uploads/p/xl/40005958_2-gowardhan-fresh-paneer-classic-block.jpg">
+         <p class="name">Gowardhan Classic Block Paneer</p>
+        <p class="details">200 g</p>
+        <p class="price">₹89</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+ <div class="product-card">
+        <img src="https://www.jiomart.com/images/product/original/491064232/mother-dairy-classic-dahi-200-g-cup-product-images-o491064232-p590041364-0-202204070409.jpg">
+         <p class="name">Mother Dairy Classic Curd</p>
+        <p class="details">400 g</p>
+        <p class="price">₹50</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+ <div class="product-card">
+        <img src="https://www.bigbasket.com/media/uploads/p/xxl/10000200-4_1-fresho-tomato-hybrid.jpg">
+         <p class="name">Hybrid Tomato (Tamata)</p>
+        <p class="details">500 g</p>
+        <p class="price"> ₹36</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+ </div>
+</div>
+   <h3 class="h2">Snacks & Munchies</h3>
+    <div class="product-grid">
+       <div class="product-row">
+ <div class="product-card">
+        <img src="https://ik.imagekit.io/wlfr/wellness/images/products/312115-1.jpg">
+         <p class="name">Kurkure Solid Masti Masala Twisteez Crisps</p>
+        <p class="details">61 g</p>
+        <p class="price">₹20</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+ <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/51Ghk6tExRL.jpg">
+         <p class="name">Cheetos Cheez Puffs</p>
+        <p class="details">28 g</p>
+        <p class="price"> ₹10</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+ <div class="product-card">
+        <img src="https://www.bigbasket.com/media/uploads/p/xl/102750_17-lays-potato-chips-indias-magic-masala.jpg">
+         <p class="name">Lay's India's Magic Masala Potato Chips</p>
+        <p class="details">67 g</p>
+        <p class="price">₹30</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+ <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/71sOPzrW0mL.jpg">
+         <p class="name">Kurkure Masala Munch Crisps</p>
+        <p class="details">75 g</p>
+        <p class="price">₹20</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+ <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6oKtE_XGCoV8Z-VqgZIQ7czqcGtxligehHg&s">
+         <p class="name">Uncle Chipps Spicy Treat Flavour Potato Chips</p>
+        <p class="details">48 g</p>
+        <p class="price">₹20</p>
+        <button class="add-btn green-btn">ADD</button>
+      </div>
+    </div>
+  </div>
+  </div>
+  <!-- Cart Display -->
+<div id="cart-container" style="border: 1px solid #ddd; padding: 10px; margin-top: 20px; max-width: 300px;">
+ 
+</div>
+
+
+</div>
+<footer class="footer">
+<div class="links">
+<div class="footer-column">
+<h4>Useful Links</h4>
+<ul>
+<li><a href="#">About</a></li>
+
+<li><a href="#">Careers</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="#">Press</a></li>
+<li><a href="#">Privacy</a></li>
+<li><a href="#">Terms</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4>Categories</h4>
+<ul>
+<li><a href="#">Vegetables & Fruits</a></li>
+<li><a href="#">Dairy & Breakfast</a></li>
+<li><a href="#">Munchies</a></li>
+<li><a href="#">Cold Drinks & Juices</a></li>
+<li><a href="#">Tea, Coffee & Health Drinks</a></li>
+<li><a href="#">Instant & Frozen Food</a></li>
+<li><a href="#">Pharma & Wellness</a></li>
+<li><a href="#">Ice Creams & Frozen Desserts</a></li>
+<li><a href="#">Beauty & Cosmetics</a></li>
+<li><a href="#">Toys & Games</a></li>
+<li><a href="#">Sauces & Spreads</a></li>
+<li><a href="#">Electronics & Electricals</a></li>
+</ul>
+
+      <div class="footer-column">
+   <h4>Follow Us</h4>
+   
+          <a href="#"><img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook" height="70" width="70"></a>
+
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_of_Twitter.svg/2491px-Logo_of_Twitter.svg.png" alt="Twitter" height="50" width="50"></a>
+
+
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/2048px-Instagram_logo_2016.svg.png" alt="Instagram" height="50" width="50"></a>
+          <a href="#"><img src="https://static.vecteezy.com/system/resources/previews/018/910/715/non_2x/linkedin-logo-linkedin-symbol-linkedin-icon-free-free-vector.jpg" alt="LinkedIn" height="50" width="50"></a>
+       
+      </div>
+   </div>
+    <div class="footer">
+      &copy; Minute mart Commerce Private Limited,2024
+    </div>
+    <script>
+/////
+window.onload = function () {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition, showError);
+  } else {
+    document.getElementById("user-location").innerText = "Geolocation not supported.";
+  }
+};
+
+function showPosition(position) {
+  const lat = position.coords.latitude;
+  const lon = position.coords.longitude;
+
+  // 🌍 Geoapify Reverse Geocoding (Free but needs API key)
+  const apiKey = "8aa060a45d624658838aff92e81b2a1e"; // 🔑 Replace with your free key
+  const apiUrl = `https://api.geoapify.com/v1/geocode/reverse?lat=${lat}&lon=${lon}&apiKey=${apiKey}`;
+
+  fetch(apiUrl)
+    .then(response => response.json())
+    .then(data => {
+      if (data.features && data.features.length > 0) {
+        const props = data.features[0].properties;
+        const address = `${props.address_line1 || ""}, ${props.address_line2 || ""}`;
+        document.getElementById("user-location").innerText = "📍 " + address;
+      } else {
+        document.getElementById("user-location").innerText = "Unable to fetch location.";
+      }
+    })
+    .catch(() => {
+      document.getElementById("user-location").innerText = "Error fetching location.";
+    });
+}
+
+function showError(error) {
+  switch (error.code) {
+    case error.PERMISSION_DENIED:
+      document.getElementById("user-location").innerText = "Location access denied.";
+      break;
+    case error.POSITION_UNAVAILABLE:
+      document.getElementById("user-location").innerText = "Location unavailable.";
+      break;
+    case error.TIMEOUT:
+      document.getElementById("user-location").innerText = "Location request timed out.";
+      break;
+    default:
+      document.getElementById("user-location").innerText = "An unknown error occurred.";
+  }
+}
+
+
+
+///////
+document.querySelectorAll('.product-card').forEach(card => {
+  const addBtn = card.querySelector('.add-btn');
+  
+  addBtn.addEventListener('click', function() {
+    addBtn.style.display = 'none';
+
+    const counterDiv = document.createElement('div');
+    counterDiv.className = 'counter';
+
+    const minusBtn = document.createElement('button');
+    minusBtn.className = 'minus-btn';
+    minusBtn.textContent = '-';
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'count';
+    countSpan.textContent = '1';
+
+    const plusBtn = document.createElement('button');
+    plusBtn.className = 'plus-btn';
+    plusBtn.textContent = '+';
+
+    counterDiv.appendChild(minusBtn);
+    counterDiv.appendChild(countSpan);
+    counterDiv.appendChild(plusBtn);
+
+    card.appendChild(counterDiv);
+
+    // Add product to cart when ADD is clicked
+    const product = {
+      name: card.querySelector('.name').innerText,
+      details: card.querySelector('.details').innerText,
+      price: card.querySelector('.price').innerText,
+      quantity: 1
+    };
+    addToCart(product);
+
+    // Handle plus button
+    plusBtn.addEventListener('click', () => {
+      let count = Number(countSpan.textContent) + 1;
+      countSpan.textContent = count;
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let existingProduct = cart.find(p => p.name === product.name);
+      if (existingProduct) {
+        existingProduct.quantity = count;
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+    });
+
+    // Handle minus button
+    minusBtn.addEventListener('click', () => {
+      let count = Number(countSpan.textContent);
+      if (count > 1) {
+        countSpan.textContent = count - 1;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let existingProduct = cart.find(p => p.name === product.name);
+        if (existingProduct) {
+          existingProduct.quantity = count - 1;
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+      } else {
+        // Remove counter and show ADD button again
+        counterDiv.remove();
+        addBtn.style.display = 'inline-block';
+        // Optionally remove product from cart
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let index = cart.findIndex(p => p.name === product.name);
+        if (index !== -1) {
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+      }
+    });
+
+  });
+});
+
+// Add to Cart function
+function addToCart(product) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let existingProduct = cart.find(p => p.name === product.name);
+  if (existingProduct) {
+    existingProduct.quantity += 1;
+  } else {
+    product.quantity = 1;
+    cart.push(product);
+  }
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Handle "ADD" button click
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const card = this.closest('.product-card');
+    const name = card.querySelector('.name').textContent;
+    const details = card.querySelector('.details').textContent;
+    const price = card.querySelector('.price').textContent;
+    const image = card.querySelector('img').src;
+    // Add to cart array
+    cart.push({ name, details, price, image });
+    // Save cart to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(name + " added to cart!");
+  });
+});
+
+
+
+
+
+    </script>
+</body>
+</html>

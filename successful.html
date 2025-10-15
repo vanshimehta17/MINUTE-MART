@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment Successful</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      background: linear-gradient(120deg, #28a745 40%, #7ee8c2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+    }
+    .success-container {
+      max-width: 420px;
+      background: #fff;
+      margin: 60px auto 0 auto;
+      padding: 38px 32px;
+      border-radius: 18px;
+      box-shadow: 0 6px 28px #28a74544;
+      text-align: center;
+    }
+    .checkmark {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 18px auto;
+      display: block;
+    }
+    .checkmark__circle {
+      stroke: #28a745;
+      stroke-width: 9;
+      fill: none;
+      animation: circle 0.9s ease-in;
+    }
+    .checkmark__check {
+      stroke: #28a745;
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      animation: check 0.5s 0.6s ease-in backwards;
+    }
+    @keyframes circle {
+      0% { stroke-dasharray: 0 300; }
+      80% { stroke-dasharray: 150 300; }
+      100% { stroke-dasharray: 150 300; }
+    }
+    @keyframes check {
+      0% { stroke-dasharray: 0 60; }
+      100% { stroke-dasharray: 60 60; }
+    }
+    h2 {
+      color: #28a745;
+      margin-bottom: 15px;
+      font-size: 2em;
+      letter-spacing: 0.5px;
+    }
+    .success-message {
+      color: #222;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+    .reference {
+      color: #6c757d;
+      font-size: 0.97em;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .btn-home {
+      display: inline-block;
+      padding: 12px 32px;
+      font-size: 1em;
+      font-weight: bold;
+      color: #fff;
+      background: #28a745;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+    .btn-home:hover { background: #218838; }
+  </style>
+</head>
+<body>
+  <div class="success-container">
+    <svg class="checkmark" viewBox="0 0 80 80">
+      <circle class="checkmark__circle" cx="40" cy="40" r="28" />
+      <polyline class="checkmark__check" points="27,43 39,55 55,32" />
+    </svg>
+    <h2>Payment Successful!</h2>
+    <div class="success-message">
+      Thank you for your payment.<br>
+      Your transaction has been completed securely.
+    </div>
+    <div class="reference">
+      Reference ID: <span id="refId"></span>
+    </div>
+    <a href="page1.html" class="btn-home">Go to Home</a>
+  </div>
+  <script>
+    // Generate random reference ID for demonstration
+    document.getElementById('refId').textContent =
+      'TXN' + Math.floor(Math.random() * 1000000 + 1000000);
+  </script>
+</body>
+</html>

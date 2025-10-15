@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+ <html> 
+  <head> 
+    <title>Login Information</title>
+     <style> 
+     body { 
+      font-family: Arial, sans-serif; background-color: #f4f4f4; color: #333; margin: 0; padding: 0;
+     }
+/* Navigation Bar */
+nav {
+  display: flex;
+  align-items: center;
+  background-color: #333;
+  padding: 10px;
+  color: white;
+}
+
+nav h1 {
+  color: #4CAF50;
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 14px 16px;
+  transition: background-color 0.3s;
+  margin-left: 20px;
+}
+
+nav a:hover {
+  background-color: #111;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width:100%;
+max-width: 800px;
+}
+.search-bar input[type="text"] {
+padding: 8px;
+    border:1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+flex-grow: 1;
+}
+.search-bar button {
+    float:right;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-left: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    max-width: 100px;
+}
+.search-bar button:hover {
+background-color: #45a049;
+}
+
+.login,
+.add-to-cart-nav-btn {
+  padding: 14px 14px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-left: 10px;
+  transition: background-color 0.3s;
+}
+
+.login:hover,
+.add-to-cart-nav-btn:hover {
+  background-color: #45a049;
+}
+
+/* Container */
+.mycontainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-container {
+  flex: 1;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  min-width: 400px;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+}
+
+form label {
+  display: block;
+  margin: 10px 0 5px;
+}
+
+form input,
+form textarea,
+form button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+form input[type="radio"] {
+  width: auto;
+}
+
+/* Payment Section */
+.payment-methods {
+  margin: 10px 0;
+}
+
+.payment-methods label {
+  display: flex;
+  align-items: center;
+  margin-right: 200px;
+  position: relative;
+}
+
+.payment-methods span.qr-image {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 10px;
+  width: 150px;
+  height: 150px;
+  border-radius: 8px;
+  background: url('https://media.istockphoto.com/id/1347277582/vector/qr-code-sample-for-smartphone-scanning-on-white-background.jpg?s=612x612&w=0&k=20&c=6e6Xqb1Wne79bJsWpyyNuWfkrUgNhXR4_UYj3i_poc0=') no-repeat center center;
+  background-size: cover;
+  z-index: 1;
+}
+
+.payment-methods label:hover span.qr-image {
+  display: block;
+}
+
+.submit-btn,
+.otp-button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.otp-button {
+  width: 100px;
+}
+
+.submit-btn:hover,
+.otp-button:hover {
+  background-color: #45a049;
+}
+
+.dropdown,
+.debit {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content,
+.debit-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.dropdown:hover .dropdown-content,
+.debit:hover .debit-content {
+  display: block;
+}
+
+.debit-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  width: 600px;
+}
+
+.debit-content a:hover {
+  background-color: #f1f1f1;
+}
+
+/* Map Section */
+.map {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.map iframe {
+  width: 100%;
+  height: 400px;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* Footer */
+.footer-column {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.footer-column img {
+  margin: 5px;
+}
+
+.copyright {
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  color: #777;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .mycontainer {
+    flex-direction: column;
+  }
+  .map iframe {
+    height: 300px;
+  }
+}
+
+</style> 
+</head>
+ <body> <!-- Navigation --> 
+  <nav> 
+    <h1>
+       <img src="C:\Users\Anand mehta\Downloads\MINUTE MART LOGO.jpg.jpg" height="70" width="70"> </h1> 
+       <a href="page1.html">HOME</a>
+        <a href="page3.html">PRODUCT</a> 
+        <a href="page5.html">CONTACT US</a>
+         <form class="search-bar" action="/search" method="GET">
+           <input type="text" name="q" placeholder="Search...">
+            <button type="submit">Search</button>
+           </form> 
+           <a class="login" href="page2.html">LOGIN</a>
+            <a class="add-to-cart-nav-btn" href="page4.html">GO TO CART</a>
+           </nav>
+            <!-- Header --> <h2>LOGIN INFORMATION</h2> 
+             <!-- Main Container --> <div class="mycontainer">
+               <!-- Left: Login Form --> <div class="form-container">
+ <form id="login-form">
+ 
+  <label for="fname">First name:</label>
+  <input type="text" id="fname" name="fname">
+    <label for="lname">Last name:</label>
+    <input type="text" id="lname" name="lname">
+
+    <label for="phone">Phone number:</label>
+    <input type="number" id="phone" name="phone">
+
+    <label for="OTP">OTP:</label>
+    <input type="number" id="OTP" name="OTP">
+<button type="button" class="otp-button" id="send-otp-btn">Receive OTP</button>
+
+
+    <label for="email">Email Id:</label>
+    <input type="text" id="email" name="email">
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address" rows="5"></textarea>
+
+    <div class="payment-methods">
+      <p><b>Choose Your Payment Method</b></p>
+
+      <label for="debit_card">
+        <input type="radio" id="debit_card" name="payment_method" value="Debit card">
+        <div class="debit">
+          <span>Debit Card</span>
+          <div class="debit-content">
+            <label for="CARD_NUMBER">CARD NUMBER</label>
+            <input type="number" id="CARD_NUMBER" name="CARD_NUMBER">
+
+            <label for="CVC">CVC</label>
+            <input type="number" id="CVC" name="CVC">
+
+            <label for="CARD_HOLDER">CARD HOLDER NAME</label>
+            <input type="text" id="CARD_HOLDER" name="CARD_HOLDER">
+
+            <label for="DATE">EXPIRATION DATE</label>
+            <input type="date" id="DATE" name="DATE">
+          </div>
+        </div>
+      </label>
+
+      <br>
+      <label for="upi">
+        <input type="radio" id="upi" name="payment_method" value="UPI">
+        <span>UPI <span class="qr-image"></span></span>
+      </label>
+
+      <br>
+      <label for="cod">
+        <input type="radio" id="cod" name="payment_method" value="Cash on delivery">
+        Cash on delivery
+      </label>
+
+      <br>
+      <label for="credit_card">
+        <input type="radio" id="credit_card" name="payment_method" value="Credit card">
+        <div class="debit">
+          <span>Credit Card</span>
+          <div class="debit-content">
+            <label for="CARD_NUMBER2">CARD NUMBER</label>
+            <input type="number" id="CARD_NUMBER2" name="CARD_NUMBER2">
+
+            <label for="CVC2">CVC</label>
+            <input type="number" id="CVC2" name="CVC2">
+
+            <label for="CARD_HOLDER2">CARD HOLDER NAME</label>
+            <input type="text" id="CARD_HOLDER2" name="CARD_HOLDER2">
+
+            <label for="DATE2">EXPIRATION DATE</label>
+            <input type="date" id="DATE2" name="DATE2">
+          </div>
+        </div>
+      </label>
+    </div>
+
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+</div>
+
+<!-- Right: Map -->
+<div class="map">
+  <h3>Your Current Location:</h3>
+  <p id="location-text">Detecting your location...</p>
+  <iframe id="map-frame" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+</div> <!-- Location Script --> 
+<script> 
+ // Form Validation & Local Storage
+    // OTP generation
+  document.getElementById('send-otp-btn').addEventListener('click', function () {
+    const generatedOTP = Math.floor(100000 + Math.random() * 900000); // 6-digit OTP
+    sessionStorage.setItem('generatedOTP', generatedOTP);
+    alert(`Your OTP is: ${generatedOTP}`); // Show to user (for demo only)
+    document.getElementById('OTP').value = generatedOTP; // Auto-fill for testing
+  });
+
+  // Form submission with validation
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault(); // Prevent real form submission
+
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const enteredOTP = document.getElementById('OTP').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const paymentMethods = document.getElementsByName('payment_method');
+
+    let selectedPayment = "";
+    for (let method of paymentMethods) {
+      if (method.checked) {
+        selectedPayment = method.value;
+        break;
+      }
+    }
+
+    // Validations
+    if (!fname || !lname || !phone || !enteredOTP || !email || !address || !selectedPayment) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+      alert("Please enter a valid 10-digit phone number.");
+      return;
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    const generatedOTP = sessionStorage.getItem('generatedOTP');
+    if (!generatedOTP || enteredOTP !== generatedOTP) {
+      alert("Invalid OTP. Please make sure you have received the correct OTP.");
+      return;
+    }
+
+    // Validate card details if selected
+    if (selectedPayment === "Debit card") {
+      const cardNum = document.getElementById('CARD_NUMBER').value.trim();
+      const cvc = document.getElementById('CVC').value.trim();
+      const holder = document.getElementById('CARD_HOLDER').value.trim();
+      const expDate = document.getElementById('DATE').value;
+      if (!cardNum || !cvc || !holder || !expDate) {
+        alert("Please fill in all debit card details.");
+        return;
+      }
+    }
+
+    if (selectedPayment === "Credit card") {
+      const cardNum2 = document.getElementById('CARD_NUMBER2').value.trim();
+      const cvc2 = document.getElementById('CVC2').value.trim();
+      const holder2 = document.getElementById('CARD_HOLDER2').value.trim();
+      const expDate2 = document.getElementById('DATE2').value;
+      if (!cardNum2 || !cvc2 || !holder2 || !expDate2) {
+        alert("Please fill in all credit card details.");
+        return;
+      }
+    }
+
+    // Save to sessionStorage
+    const formData = {
+      fname,
+      lname,
+      phone,
+      email,
+      address,
+      payment: selectedPayment,
+      timestamp: new Date().toISOString()
+    };
+
+    sessionStorage.setItem('loginFormData', JSON.stringify(formData));
+
+    alert("✅Login details saved successfully!!.");
+
+    // Optional: Clear OTP after use
+    sessionStorage.removeItem('generatedOTP');
+
+    // Reset form
+    document.getElementById('login-form').reset();
+  });
+
+  // Prefill if data exists in session storage
+  window.addEventListener('load', function () {
+    const savedData = JSON.parse(sessionStorage.getItem('loginFormData'));
+    if (savedData) {
+      document.getElementById('fname').value = savedData.fname;
+      document.getElementById('lname').value = savedData.lname;
+      document.getElementById('phone').value = savedData.phone;
+      document.getElementById('email').value = savedData.email;
+      document.getElementById('address').value = savedData.address;
+    }
+  });
+
+
+//location
+if (navigator.geolocation) 
+{
+   navigator.geolocation.getCurrentPosition(showPosition, showError, {
+  enableHighAccuracy: true,
+  timeout: 10000,
+  maximumAge: 0
+});
+   }
+    else 
+    {
+       document.getElementById("location-text").innerHTML = "Geolocation is not supported by this browser."; 
+}
+ function showPosition(position) 
+ {
+   const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+     document.getElementById("location-text").innerHTML = `Latitude: ${lat.toFixed(4)}, Longitude: ${lon.toFixed(4)}`;
+      const mapURL = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - 0.01}%2C${lat - 0.01}%2C${lon + 0.01}%2C${lat + 0.01}&layer=mapnik&marker=${lat}%2C${lon}`; 
+      document.getElementById("map-frame").src = mapURL;
+       fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`) .then(response => response.json()) .then(data =>
+        {
+           if (data && data.display_name) { document.getElementById("location-text").innerHTML = `📍 You are near: ${data.display_name}`; 
+           document.getElementById("address").value = data.display_name; } 
+           }) .catch(err => console.log(err)); } function showError(error)
+            { switch (error.code) 
+            { case error.PERMISSION_DENIED: document.getElementById("location-text").innerHTML = "User denied location access.";
+             break;
+              case error.POSITION_UNAVAILABLE: document.getElementById("location-text").innerHTML = "Location info unavailable.";
+           break;
+                case error.TIMEOUT: document.getElementById("location-text").innerHTML = "Request timed out.";
+                 break;
+                  default: document.getElementById("location-text").innerHTML = "An unknown error occurred."; } }
+                   </script> 
+                   <!-- Footer --> 
+ <div class="footer-column"> 
+<h4>Follow Us</h4>
+ <a href="#"><img src="https://www.logo.wine/a/logo/Facebook/Facebook-f_Logo-Blue-Logo.wine.svg" alt="Facebook" height="50" width="50"></a>
+<a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" alt="Twitter" height="50" width="50"></a> \
+<a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" height="50" width="50"></a> 
+ <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" height="50" width="50"></a> </div> <div class="copyright">
+                           &copy; Minute Mart Commerce Private Limited, 2024 
+</div> 
+</body> 
+ </html>
